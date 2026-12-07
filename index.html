@@ -2,13 +2,11 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<!-- Google tag (gtag.js) - once -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=GT-KT54SJNK"></script>
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
 gtag('js',new Date());gtag('config','GT-KT54SJNK');
 </script>
-<!-- Meta Pixel - once -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','788558267315755');window.__pvid='pv'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);fbq('track','PageView',{},{eventID:window.__pvid});
@@ -19,7 +17,6 @@ fbq('init','788558267315755');window.__pvid='pv'+Date.now().toString(36)+Math.ra
 <title>Black &amp; White Alora | شنط وإكسسوارات ترندي</title>
 <meta name="description" content="Black & White Alora - شنط وإكسسوارات بتصميم هادئ وأنيق.">
 <link rel="canonical" href="https://bwalora.com/">
-<!-- وسوم المشاركة (Open Graph): جاهزة ليستبدلها Cloudflare Worker حسب رابط ?product=CODE -->
 <meta property="og:type" content="website"><meta property="og:site_name" content="Black & White Alora"><meta property="og:locale" content="ar_EG">
 <meta property="og:title" content="Black &amp; White Alora | شنط وإكسسوارات ترندي"><meta property="og:description" content="شنط وإكسسوارات بتصميم هادئ وأنيق.">
 <meta property="og:url" content="https://bwalora.com/"><meta property="og:image" content="https://images.bwalora.com/qb1cuzha/image/upload/f_auto,q_auto/0cf914b8-07e4-440f-88b8-42a75cdbfbc5">
@@ -31,7 +28,6 @@ fbq('init','788558267315755');window.__pvid='pv'+Date.now().toString(36)+Math.ra
 <link rel="icon" type="image/jpeg" href="https://images.bwalora.com/qb1cuzha/image/upload/v1791671513/c6db326a-03bd-4345-9aa7-41f11f9f205a.jpg">
 <link rel="apple-touch-icon" href="https://images.bwalora.com/qb1cuzha/image/upload/v1791671513/c6db326a-03bd-4345-9aa7-41f11f9f205a.jpg">
 <script>
-/* شبكة أمان: أي رابط res.cloudinary.com يظهر في الصفحة يتحوّل لـ images.bwalora.com */
 (()=>{
   const RE=/(?:https?:)?\/\/res\.cloudinary\.com\//gi,TO="https://images.bwalora.com/",KEY="res.cloudinary.com";
   const ATTRS=["src","srcset","data-src","data-srcset","href","poster","data-bg","content"];
@@ -284,7 +280,7 @@ document.getElementById("reviews").hidden=false})();
 <footer><div class="wrap">
   <div class="fcols">
     <div><div class="brand" style="font-size:17px">Black &amp; White <span>Alora</span></div><p id="brandP" style="font-size:13px;color:var(--mut);margin-top:8px"></p></div>
-    <div><a href="#" class="trkb" data-track>تتبّعي طلبك 📦</a><a class="about" id="aboutLink" href="about.html"></a><details class="acc" id="accInfo"><summary id="tInfo"></summary>
+    <div><a href="#" class="trkb" data-track>تتبّعي طلبك 📦</a><a href="#" class="about" id="firstOrderBtn" style="text-decoration:none;font-weight:600;color:var(--ink)!important">🎁 احصلي على خصم 10% لطلبك الأول</a><a class="about" id="aboutLink" href="about.html"></a><details class="acc" id="accInfo"><summary id="tInfo"></summary>
       <a class="flink" href="shipping.html" id="lShip"></a><a class="flink" href="privacy.html" id="lPriv"></a><a class="flink" href="returns.html" id="lRet"></a></details></div>
     <div><h4 id="tContact"></h4><div class="soc" id="soc"></div></div>
   </div>
@@ -381,20 +377,16 @@ function fixImg(u){
 }
 const splitImgs=s=>String(s||"").split(/\s*(?:\n|\||;)\s*|,\s*(?=https?:\/\/|\/\/)/).map(fixImg).filter(Boolean);
 
-/* ===== بناء خريطة صور الألوان ديناميكياً من Main_Image ثم Gallery_Images بالترتيب ===== */
 function buildDynamicColorMap(colors, allImgs) {
   const map = {};
   const validImgs = (allImgs || []).filter(u => u && u !== PH);
   (colors || []).forEach((c, idx) => {
     const k = normColor(c);
-    if (k && validImgs[idx]) {
-      map[k] = validImgs[idx];
-    }
+    if (k && validImgs[idx]) map[k] = validImgs[idx];
   });
   return map;
 }
 
-/* ===== دمج الصفوف المنفصلة لنفس المنتج (نفس الاسم والسعر وألوان مختلفة) ديناميكياً ===== */
 function mergeColorVariants(products) {
   const out = [];
   const byKey = new Map();
@@ -408,21 +400,15 @@ function mergeColorVariants(products) {
       if (!base.colors.some(x => normColor(x) === cNorm)) {
         base.colors.push(cName);
         const variantMain = p.imgs[0];
-        if (!base.imgs.includes(variantMain)) {
-          base.imgs.push(variantMain);
-        }
-        p.imgs.slice(1).forEach(u => {
-          if (u && u !== PH && !base.imgs.includes(u)) base.imgs.push(u);
-        });
+        if (!base.imgs.includes(variantMain)) base.imgs.push(variantMain);
+        p.imgs.slice(1).forEach(u => { if (u && u !== PH && !base.imgs.includes(u)) base.imgs.push(u); });
         base.colorMap[cNorm] = variantMain;
         if (p.stock === "in_stock") base.stock = "in_stock";
         if (p.best) base.best = true;
       }
     } else {
       out.push(p);
-      if (canMerge && !byKey.has(key)) {
-        byKey.set(key, p);
-      }
+      if (canMerge && !byKey.has(key)) byKey.set(key, p);
     }
   }
   return out;
@@ -442,9 +428,7 @@ async function loadStoreDataFromN8N() {
     if (Array.isArray(raw)) raw = raw[0];
     if (raw && raw.json) raw = raw.json;
     const data = raw || {};
-
     let rawProds = data.products || (Array.isArray(data) ? data : []);
-
     const mappedProds = rawProds.map((item, idx) => {
       let mainImg = fixImg(item.Main_Image || item.image || item.img);
       let galImgs = splitImgs(item.Gallery_Images || item.gallery);
@@ -452,7 +436,6 @@ async function loadStoreDataFromN8N() {
       if(!allImgs.length) allImgs = [PH];
       const colors = splitList(item.Colors ?? item.Color ?? item.colors ?? item.color ?? item["الألوان"] ?? item["اللون"]);
       const colorMap = buildDynamicColorMap(colors, allImgs);
-
       return {
         id: String(item.row_number || item.id || item.Id || idx + 1),
         code: String(item.Code ?? item.code ?? ((Object.entries(item).find(([k]) => k.replace(/[\s\uFEFF]/g, "").toLowerCase() === "code") || [])[1]) ?? "").trim(),
@@ -471,9 +454,7 @@ async function loadStoreDataFromN8N() {
         featured: String(item.Featured || item.featured || "").toLowerCase() === "true"
       };
     });
-
     P = mergeColorVariants(mappedProds);
-
     let rawSettings = data.settings || data.Settings || data.config || {};
     if (typeof rawSettings === "string") { try { rawSettings = JSON.parse(rawSettings); } catch (_) { rawSettings = {}; } }
     const setRows = Array.isArray(rawSettings) ? rawSettings : [rawSettings];
@@ -531,7 +512,6 @@ const localNum=()=>{const n=waNum();return n.startsWith("20")?"0"+n.slice(2):n};
 let PAY="cod";
 let DISC=ls.get("alora_disc",null);
 
-/* ===== الألوان + التبديل الديناميكي لصورة كل لون ===== */
 let curColor="";
 const colorsOf=p=>p.colors||[];
 const needColor=p=>colorsOf(p).length>1;
@@ -617,77 +597,41 @@ async function sendOrder() {
   if (a.length < 10) return e.textContent = T("eAddr");
   if (activeShip().length && !gov) return e.textContent = T("eGov");
   if (cart.some(i => { const x = byId(i.id); return x && isOut(x); })) return e.textContent = T("soldInCart");
-
   const payVal = $("#payMethod") ? $("#payMethod").value : "cod";
   const payMethodText = payVal === "instapay" ? "InstaPay" : payVal === "wallet" ? "Vodafone Cash" : payVal === "card" ? "Card" : "Cash on Delivery";
-
   const t = cartTotal(), row = govRow(gov), sc = shipFor(row, t), da = DISC ? Math.round(t * DISC.percent / 100) : 0, grand = (sc === null ? t : t + sc) - da;
   ls.set("alora_cust", { n, p, a });
-
   const orderPayload = {
-    customerName: n,
-    customerPhone: pd,
-    customerGov: gov,
-    customerAddress: a,
-    paymentMethod: payMethodText,
-    paymentCode: payVal,
-    orderDate: new Date().toISOString(),
-    lang: LANG,
-    itemsCount: cart.reduce((s, i) => s + i.q, 0),
-    totalItems: t,
-    subtotal: t,
-    shippingCost: sc === null ? 0 : sc,
-    grandTotal: grand,
-    discountCode: DISC ? DISC.code : "",
-    discountPercent: DISC ? DISC.percent : 0,
-    discountAmount: da,
+    customerName: n, customerPhone: pd, customerGov: gov, customerAddress: a,
+    paymentMethod: payMethodText, paymentCode: payVal, orderDate: new Date().toISOString(),
+    lang: LANG, itemsCount: cart.reduce((s, i) => s + i.q, 0), totalItems: t, subtotal: t,
+    shippingCost: sc === null ? 0 : sc, grandTotal: grand,
+    discountCode: DISC ? DISC.code : "", discountPercent: DISC ? DISC.percent : 0, discountAmount: da,
     items: cart.filter(i => byId(i.id)).map(i => {
       const x = byId(i.id);
       return { id: x.id, code: x.code || "", name: x.name + (i.color ? " (" + i.color + ")" : ""), color: i.color || "-", size: i.size || "-", qty: i.q, price: eff(x), itemTotal: eff(x) * i.q };
     })
-  }; const last = ls.get("alora_last_order", null);
+  };
+  const last = ls.get("alora_last_order", null);
   if (last && last.t && Date.now() - last.t < 48 * 3600 * 1000 && !confirm("لديكِ طلب قيد التنفيذ بالفعل، هل تودين تأكيد طلب جديد؟")) return;
-
-  const btn = $("#send");
-  btn.disabled = true;
-  btn.textContent = "جاري إرسال الطلب...";
-  e.textContent = "";
-
-  const ctrl = new AbortController();
-  const to = setTimeout(() => ctrl.abort(), 20000);
+  const btn = $("#send"); btn.disabled = true; btn.textContent = "جاري إرسال الطلب..."; e.textContent = "";
+  const ctrl = new AbortController(), to = setTimeout(() => ctrl.abort(), 20000);
   try {
-    const res = await fetch(N8N_POST_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(orderPayload),
-      signal: ctrl.signal
-    });
+    const res = await fetch(N8N_POST_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(orderPayload), signal: ctrl.signal });
     const bodyTxt = await res.text().catch(() => "");
-
-    if (!res.ok) {
-      const err = new Error("HTTP " + res.status);
-      err.status = res.status; err.body = bodyTxt;
-      throw err;
-    }
-
+    if (!res.ok) { const err = new Error("HTTP " + res.status); err.status = res.status; err.body = bodyTxt; throw err; }
     track("Purchase", { value: grand, ids: cart.map(i => i.id), contact: pd, discount: DISC ? DISC.code : "" });
     if (DISC) { anUseCode(DISC.code, pd); DISC = null; ls.set("alora_disc", null); }
     cart = []; saveCart(); renderCart(); closeAll();
     ls.set("alora_last_order", { t: Date.now(), p: pd });
     showOrderOk(pd);
-
   } catch (error) {
-    console.error("Order submit failed:", error, error && error.status, error && error.body);
     const code = error && error.status ? error.status : (error && error.name === "AbortError" ? "timeout" : "network");
     const wa = waNum();
     const lines = orderPayload.items.map(x => `• ${x.name}${x.size && x.size !== "-" ? " (" + x.size + ")" : ""} × ${x.qty}`).join("\n");
     const msg = `طلب جديد ✨\nالاسم: ${n}\nالهاتف: ${pd}\nالمحافظة: ${gov}\nالعنوان: ${a}\nالدفع: ${payMethodText}\n${lines}\nالإجمالي: ${grand} ج.م`;
     e.innerHTML = `حدث خطأ (${code})، حاولي مرة أخرى.` + (wa ? ` <a href="https://wa.me/${wa}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener" style="color:#2f6b4a;font-weight:700;text-decoration:underline">أو ابعتي الطلب على واتساب</a>` : "");
-  } finally {
-    clearTimeout(to);
-    btn.disabled = false;
-    btn.innerHTML = T("send");
-  }
+  } finally { clearTimeout(to); btn.disabled = false; btn.innerHTML = T("send"); }
 }
 
 function askOne(id){const p=byId(id);if(!p||isOut(p))return;track("Lead",p);const ar=LANG!=="en",code=p.code||p.id;
@@ -780,8 +724,8 @@ async function submitTrack(){
     const st=String((data&&data.status)||"").toLowerCase();
     if(res.status===404||st==="not_found"){r.className="tmsg er";r.textContent="عذراً، لم نتمكن من العثور على طلب مسجل بهذا الرقم."}
     else if(res.ok&&!["error","failed","fail"].includes(st)){r.className="tmsg ok";r.textContent="جاري التحقق، ستصلك حالة طلبك في رسالة عبر الواتساب خلال ثوانٍ ✨"}
-    else{console.error("Track failed",res.status,data);r.className="tmsg er";r.textContent="حدث خطأ، حاولي مرة أخرى بعد قليل."}
-  }catch(err){console.error("Track error",err);r.className="tmsg er";r.textContent="حدث خطأ في الاتصال، حاولي مرة أخرى."}
+    else{r.className="tmsg er";r.textContent="حدث خطأ، حاولي مرة أخرى بعد قليل."}
+  }catch(err){r.className="tmsg er";r.textContent="حدث خطأ في الاتصال، حاولي مرة أخرى."}
   finally{clearTimeout(to);b.disabled=false}
 }
 document.addEventListener("click",e=>{
@@ -811,7 +755,6 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeTrack();if(e.ke
   <button type="button" class="s" data-dclose>لاحقاً</button>
 </div></div>
 <script>
-/* ================= التحليلات (n8n ← Meta CAPI + Google Sheets) وكود الخصم ================= */
 const AN_BASE = "https://n8n.hellolucidagency.com/webhook/alora-api";
 const AN_URL = AN_BASE + "/analytics";
 const anSid = (() => { try { let v = sessionStorage.getItem("alora_sid"); if (!v) { v = "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); sessionStorage.setItem("alora_sid", v); } return v; } catch (e) { return "s" + Date.now(); } })();
@@ -840,7 +783,6 @@ function anUseCode(code, phone) { try { anPost(AN_BASE + "/discount-use", { code
 document.addEventListener("focusout", e => { if (e.target.id === "cp") { const pd = e.target.value.replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g, "").replace(/^20/, "0"); if (/^01[0125]\d{8}$/.test(pd)) anPhone(pd); } });
 anSend("PageView", { event_id: window.__pvid });
 
-/* ---------- كود الخصم داخل السلة ---------- */
 document.addEventListener("click", async e => {
   const b = e.target.closest("#cpBtn"); if (!b) return;
   const msg = document.getElementById("cpMsg"), inp = document.getElementById("cpIn");
@@ -853,22 +795,25 @@ document.addEventListener("click", async e => {
     const j = await (await fetch(AN_BASE + "/discount-check?code=" + encodeURIComponent(code))).json();
     if (j && j.valid) { DISC = { code: j.code || code, percent: Number(j.percent) || 10 }; ls.set("alora_disc", DISC); keep(); renderCart(); toast("تم تطبيق الخصم 🤍"); return; }
     msg.className = "cpm er"; msg.textContent = { used: "الكود ده اتستخدم قبل كده", expired: "انتهت صلاحية الكود" }[j && j.reason] || "الكود غير صحيح";
-  } catch (err) { console.error("Discount check failed", err); msg.className = "cpm er"; msg.textContent = "تعذّر التحقق الآن، حاولي مرة أخرى."; }
+  } catch (err) { msg.className = "cpm er"; msg.textContent = "تعذّر التحقق الآن، حاولي مرة أخرى."; }
   b.disabled = false;
 });
 if (DISC) fetch(AN_BASE + "/discount-check?code=" + encodeURIComponent(DISC.code)).then(r => r.json()).then(j => { if (!(j && j.valid)) { DISC = null; ls.set("alora_disc", null); renderCart(); } }).catch(() => {});
 
-/* ---------- نافذة الخصم 10% ---------- */
 const dpEl = () => document.getElementById("dpM");
-function dpCanShow() { return !DISC && !ls.get("alora_last_order", null) && Date.now() - ls.get("alora_dp", 0) > 7 * 864e5; }
-function dpTry(reason) {
-  if (!dpCanShow() || document.querySelector(".tm.on")) return;
-  if (reason === "exit" && document.getElementById("ov").classList.contains("on")) return;
-  ls.set("alora_dp", Date.now()); dpEl().classList.add("on");
+function openFirstOrderModal() {
+  if (document.querySelector(".tm.on")) return;
+  const r = document.getElementById("dpR"), b = document.getElementById("dpGo"), inp = document.getElementById("dpP");
+  if (r) { r.textContent = ""; r.className = "tmsg"; }
+  if (b) b.disabled = false;
+  if (inp && !inp.value) inp.value = AN_PHONE || ((ls.get("alora_cust", {}) || {}).p) || "";
+  dpEl().classList.add("on");
+  setTimeout(() => inp && inp.focus(), 50);
 }
-window.dpTrigger = reason => setTimeout(() => dpTry(reason), reason === "add" ? 900 : 500);
-const dpT0 = Date.now();
-if (matchMedia("(hover:hover)").matches) document.addEventListener("mouseout", e => { if (!e.relatedTarget && e.clientY <= 0 && Date.now() - dpT0 > 10000) dpTry("exit"); });
+window.dpTrigger = () => {};
+document.addEventListener("click", e => {
+  if (e.target.closest("#firstOrderBtn")) { e.preventDefault(); openFirstOrderModal(); }
+});
 document.addEventListener("click", async e => {
   if (e.target.closest("[data-dclose]") || e.target === dpEl()) { dpEl().classList.remove("on"); return; }
   if (!e.target.closest("#dpGo")) return;
@@ -881,12 +826,11 @@ document.addEventListener("click", async e => {
     if (j.status === "sent") { r.className = "tmsg ok"; r.textContent = "تم إرسال كود الخصم على الواتساب 🤍 صالح 3 أيام."; AN_PHONE = pd; ls.set("alora_phone", pd); const c = ls.get("alora_cust", {}); if (!c.p) { c.p = pd; ls.set("alora_cust", c); } }
     else if (j.status === "already_used") { r.className = "tmsg er"; r.textContent = "استخدمتِ خصم الطلب الأول قبل كده 🤍"; }
     else { r.className = "tmsg er"; r.textContent = "اكتبي رقم موبايل صحيح."; }
-  } catch (err) { console.error("Discount request failed", err); r.className = "tmsg er"; r.textContent = "حدث خطأ، حاولي مرة أخرى بعد قليل."; }
+  } catch (err) { r.className = "tmsg er"; r.textContent = "حدث خطأ، حاولي مرة أخرى بعد قليل."; }
   b.disabled = false;
 });
 </script>
 <script>
-/* ================= بيانات المنتجات المنظمة (JSON-LD Product Schema) + رابط المنتج المباشر ================= */
 const SCHEMA_BASE = "https://bwalora.com/";
 const SCHEMA_BRAND = "Black & White Alora";
 const prodUrl = p => SCHEMA_BASE + "?product=" + encodeURIComponent(p.code || p.id);
@@ -935,7 +879,6 @@ function anSchema() {
   <button type="button" class="p" id="rvGo"></button><button type="button" class="s" data-rvclose id="rvX"></button>
 </div></div>
 <script>
-/* ============ الرابط المباشر (History API) + المشاركة + التقييمات الموثقة بالأوردر والصورة ============ */
 let RV = ls.get("alora_cached_reviews", []);
 let HIST_PUSHED = false, DEEP_DONE = false, RV_CUR = null, RV_STARS = 0, RV_IMG = "";
 I.share = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>';
@@ -967,7 +910,6 @@ async function shareProduct(id) {
 }
 document.addEventListener("scroll", e => { const g = e.target; if (!g || !g.classList || !g.classList.contains("cg")) return; const i = Math.round(Math.abs(g.scrollLeft) / (g.clientWidth || 1)), d = g.parentElement.querySelector(".cdt"); if (d) [...d.children].forEach((x, k) => x.classList.toggle("on", k === i)); }, true);
 
-/* ---------- جلب التقييمات المعتمدة من n8n (GET) ---------- */
 async function loadReviews() {
   try {
     const res = await fetch(N8N_REVIEWS_URL); if (!res.ok) throw new Error("HTTP " + res.status);
@@ -977,11 +919,10 @@ async function loadReviews() {
     if (JSON.stringify(next) === JSON.stringify(RV)) return;
     RV = next; ls.set("alora_cached_reviews", RV);
     if (P.length) { renderReels(); renderGrid(); try { anSchema(); } catch (e) {} }
-  } catch (e) { console.warn("Reviews load failed (cached reviews kept)", e); }
+  } catch (e) {}
 }
 document.addEventListener("DOMContentLoaded", loadReviews);
 
-/* ---------- التقييمات ---------- */
 const okStatus = s => !s || /^(approved|yes|true|1|published|نعم|معتمد)$/i.test(s);
 function parseReviews(arr) {
   return (Array.isArray(arr) ? arr : []).map(r => { r = (r && r.json) ? r.json : r || {}; const g = (...k) => { for (const x of k) if (r[x] !== undefined && String(r[x]).trim() !== "") return String(r[x]).trim(); return ""; };
@@ -999,7 +940,6 @@ function reviewsBlock(p) {
   return `<div class="rvs"><div class="szt">${T("revTitle")}</div>${list || `<p class="rvn">${T("revFirst")}</p>`}<button class="big" style="border:1px solid var(--line)" data-review="${esc(p.id)}">${T("revWrite")}</button></div>`;
 }
 
-/* ---------- الاقتراحات الذكية ---------- */
 function recsBlock(p) {
   const pool = P.filter(x => x.id !== p.id && !isOut(x)), score = x => (x.best ? 2 : 0) + (Math.abs(eff(x) - eff(p)) <= eff(p) * .35 ? 1 : 0), by = (a, b) => score(b) - score(a);
   let L = pool.filter(x => x.cat === p.cat).sort(by).slice(0, 6);
@@ -1007,7 +947,6 @@ function recsBlock(p) {
   return L.length ? `<div class="rvs"><div class="szt">${T("recTitle")}</div><div class="rec">${L.map(x => cardHTML(x, "card rc")).join("")}</div></div>` : "";
 }
 
-/* ---------- ضغط صورة التقييم قبل الإرسال ---------- */
 function compressReviewImage(file) {
   return new Promise((resolve) => {
     const reader = new FileReader();
@@ -1031,7 +970,6 @@ function compressReviewImage(file) {
   });
 }
 
-/* ---------- نموذج كتابة تقييم (?review=CODE) ---------- */
 const rvEl = () => document.getElementById("rvM");
 function rvStars(n) { RV_STARS = n; rvEl().querySelectorAll("[data-star]").forEach(b => { const on = +b.dataset.star <= n; b.classList.toggle("on", on); b.setAttribute("aria-checked", on); }); }
 function clearRvImg() { RV_IMG = ""; const f = document.getElementById("rvFile"); if (f) f.value = ""; const pv = document.getElementById("rvPrev"); if (pv) pv.hidden = true; }
@@ -1071,7 +1009,7 @@ async function sendReview() {
     if (st === "already_reviewed" || st === "duplicate") { bad(T("rvDup")); b.disabled = false; return; }
     if (res.ok && !["error", "failed", "invalid"].includes(st)) { ls.set("alora_rv_" + codeOf(p), Date.now()); r.className = "tmsg ok"; r.textContent = T("rvDone"); clearRvImg(); return; }
     bad(T("rvErr"));
-  } catch (err) { console.error("Review submit failed", err); bad(T("rvErr")); }
+  } catch (err) { bad(T("rvErr")); }
   b.disabled = false;
 }
 document.addEventListener("click", e => {
