@@ -748,7 +748,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeTrack();if(e.ke
 <div class="tm" id="dpM" role="dialog" aria-modal="true"><div class="tbox">
   <button type="button" class="s" data-dclose aria-label="إغلاق" style="align-self:flex-end;font-size:20px;line-height:1">×</button>
   <div style="font-size:38px;line-height:1">🎁</div><h3>خصم 10% على طلبك الأول</h3>
-  <p>اكتبي رقم الواتساب وهنبعتلك كود الخصم، صالح لمدة 3 أيام.</p>
+  <p>اكتبي رقم الواتساب وهنبعتلك كود الخصم، .</p>
   <input id="dpP" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX" autocomplete="tel">
   <div class="tmsg" id="dpR" role="status"></div>
   <button type="button" class="p" id="dpGo">أرسلي لي الكود</button>
@@ -823,7 +823,7 @@ document.addEventListener("click", async e => {
   b.disabled = true; r.className = "tmsg"; r.textContent = "جاري الإرسال...";
   try {
     const j = await (await fetch(AN_BASE + "/discount-request", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "payload=" + encodeURIComponent(JSON.stringify({ phone: pd, session_id: anSid })) })).json();
-    if (j.status === "sent") { r.className = "tmsg ok"; r.textContent = "تم إرسال كود الخصم على الواتساب 🤍 صالح 3 أيام."; AN_PHONE = pd; ls.set("alora_phone", pd); const c = ls.get("alora_cust", {}); if (!c.p) { c.p = pd; ls.set("alora_cust", c); } }
+    if (j.status === "sent") { r.className = "tmsg ok"; r.textContent = " 🤍 تم إرسال كود الخصم على الواتساب."; AN_PHONE = pd; ls.set("alora_phone", pd); const c = ls.get("alora_cust", {}); if (!c.p) { c.p = pd; ls.set("alora_cust", c); } }
     else if (j.status === "already_used") { r.className = "tmsg er"; r.textContent = "استخدمتِ خصم الطلب الأول قبل كده 🤍"; }
     else { r.className = "tmsg er"; r.textContent = "اكتبي رقم موبايل صحيح."; }
   } catch (err) { r.className = "tmsg er"; r.textContent = "حدث خطأ، حاولي مرة أخرى بعد قليل."; }
