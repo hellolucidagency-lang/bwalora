@@ -33,18 +33,18 @@ fbq('init','788558267315755');window.__pvid='pv'+Date.now().toString(36)+Math.ra
 <script>
 /* شبكة أمان: أي رابط res.cloudinary.com يظهر في الصفحة يتحوّل لـ images.bwalora.com */
 (()=>{
- const RE=/(?:https?:)?\/\/res\.cloudinary\.com\//gi,TO="https://images.bwalora.com/",KEY="res.cloudinary.com";
- const ATTRS=["src","srcset","data-src","data-srcset","href","poster","data-bg","content"];
- const SEL=ATTRS.map(a=>"["+a+"*='"+KEY+"']").join(",")+",[style*='"+KEY+"']";
- const fix=el=>{
- if(!el||el.nodeType!==1||el.hasAttribute("data-nobrand"))return;
- for(const a of ATTRS){const v=el.getAttribute(a);if(v&&v.indexOf(KEY)>-1)el.setAttribute(a,v.replace(RE,TO))}
- const st=el.getAttribute("style");if(st&&st.indexOf(KEY)>-1)el.setAttribute("style",st.replace(RE,TO));
- };
- const scan=r=>{fix(r);if(r.querySelectorAll)r.querySelectorAll(SEL).forEach(fix)};
- new MutationObserver(ms=>{for(const m of ms){if(m.type==="attributes")fix(m.target);else m.addedNodes.forEach(n=>n.nodeType===1&&scan(n))}})
- .observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:ATTRS.concat("style")});
- scan(document.documentElement);
+  const RE=/(?:https?:)?\/\/res\.cloudinary\.com\//gi,TO="https://images.bwalora.com/",KEY="res.cloudinary.com";
+  const ATTRS=["src","srcset","data-src","data-srcset","href","poster","data-bg","content"];
+  const SEL=ATTRS.map(a=>"["+a+"*='"+KEY+"']").join(",")+",[style*='"+KEY+"']";
+  const fix=el=>{
+    if(!el||el.nodeType!==1||el.hasAttribute("data-nobrand"))return;
+    for(const a of ATTRS){const v=el.getAttribute(a);if(v&&v.indexOf(KEY)>-1)el.setAttribute(a,v.replace(RE,TO))}
+    const st=el.getAttribute("style");if(st&&st.indexOf(KEY)>-1)el.setAttribute("style",st.replace(RE,TO));
+  };
+  const scan=r=>{fix(r);if(r.querySelectorAll)r.querySelectorAll(SEL).forEach(fix)};
+  new MutationObserver(ms=>{for(const m of ms){if(m.type==="attributes")fix(m.target);else m.addedNodes.forEach(n=>n.nodeType===1&&scan(n))}})
+    .observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:ATTRS.concat("style")});
+  scan(document.documentElement);
 })();
 </script>
 <style>
@@ -229,118 +229,118 @@ html .drawer.on{transform:none}
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=788558267315755&ev=PageView&noscript=1" alt=""></noscript>
 
 <header id="mainHeader">
- <div class="wrap bar">
- <div class="brand">Black &amp; White <span>Alora</span></div>
- <div class="tools-h">
- <button class="ib" id="cartBtn" aria-label="cart"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 8.5h12l-.9 11.5H6.9L6 8.5Z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="cnt" id="cc" hidden>0</span></button>
- <button class="ib" id="wishBtn" aria-label="wish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10.1A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20Z"/></svg><span class="cnt" id="wc" hidden>0</span></button>
- <button class="lang" id="langBtn">EN</button>
- </div>
- </div>
- <div class="nav" id="nav"></div>
+  <div class="wrap bar">
+    <div class="brand">Black &amp; White <span>Alora</span></div>
+    <div class="tools-h">
+      <button class="ib" id="cartBtn" aria-label="cart"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 8.5h12l-.9 11.5H6.9L6 8.5Z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="cnt" id="cc" hidden>0</span></button>
+      <button class="ib" id="wishBtn" aria-label="wish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10.1A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20Z"/></svg><span class="cnt" id="wc" hidden>0</span></button>
+      <button class="lang" id="langBtn">EN</button>
+    </div>
+  </div>
+  <div class="nav" id="nav"></div>
 </header>
 <div class="ann" id="ann" hidden></div>
 <div class="ship-promo" id="shipPromo" hidden></div>
 
 <section class="hero" style="padding-top:0"><div class="wrap">
- <h1 id="heroT"></h1><p id="heroS"></p><a href="#shop" class="btn" id="heroBtn"></a>
+  <h1 id="heroT"></h1><p id="heroS"></p><a href="#shop" class="btn" id="heroBtn"></a>
 </div></section>
 
 <section id="best" class="wrap">
- <div class="sh"><h2 id="tBest"></h2><small id="tSwipe"></small></div>
- <div class="hs" id="reels"><div class="skel" style="width:44vw;max-width:200px"></div></div>
- <div class="dots" id="dots"></div>
+  <div class="sh"><h2 id="tBest"></h2><small id="tSwipe"></small></div>
+  <div class="hs" id="reels"><div class="skel" style="width:44vw;max-width:200px"></div></div>
+  <div class="dots" id="dots"></div>
 </section>
 
 <section id="cols" class="wrap"><div class="sh"><h2 id="tCols"></h2></div><div class="cols" id="colGrid"></div></section>
 
 <section id="shop" class="wrap">
- <input class="search" id="q" type="search" autocomplete="off">
- <div class="chips" id="chips"></div>
- <div class="grid" id="grid"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+  <input class="search" id="q" type="search" autocomplete="off">
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
 </section>
 
 <section id="reviews" class="wrap" hidden>
- <div class="sh"><h2>آراء جميلات ألورا 🤍</h2></div>
- <div class="hs" id="rvReel"></div>
- <div class="rvb"><a href="https://search.google.com/local/writereview?placeid=ChIJ6wtd-3ABQqgR2vDAtYfoTUc" target="_blank" rel="noopener">شاركينا رأيكِ واكتبي تقييمكِ ✍️</a><a href="https://maps.google.com/maps?cid=5138018419467153626" target="_blank" rel="noopener">مشاهدة التقييمات على خرائط جوجل 🗺️</a></div>
+  <div class="sh"><h2>آراء جميلات ألورا 🤍</h2></div>
+  <div class="hs" id="rvReel"></div>
+  <div class="rvb"><a href="https://search.google.com/local/writereview?placeid=ChIJ6wtd-3ABQqgR2vDAtYfoTUc" target="_blank" rel="noopener">شاركينا رأيكِ واكتبي تقييمكِ ✍️</a><a href="https://maps.google.com/maps?cid=5138018419467153626" target="_blank" rel="noopener">مشاهدة التقييمات على خرائط جوجل 🗺️</a></div>
 </section>
 <script>
 const GLOGO='<svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>';
 const REVIEWS = [
- {"name": "aia", "rating": 5, "text": "ماشاء الله، الشنطة جميلة أوي وخامتها تحفة، شكراً لذوقكم وتعاملكم الراقي حقيقي 💜.", "image": "https://res.cloudinary.com/erm2i3i8/image/upload/v1794595280/alora.bag.webp"},
- {"name": "Dina Ebrahim", "rating": 5, "text": "ماشاء الله ♥ مكان ثقة وحاجتكم حلوة اوى هافضل اجيب منكم ع طول 💕💕💕💕", "image": ""},
- {"name": "Menna Allah", "rating": 5, "text": "بجد من أشيك و أفخم صفحات الإكسسوارات اللي شفتها ❤️ كل قطعة تم اختيارها بذوق جميل جداً وتفاصيلها مميزة جداً هيا فعلاً لمسة أناقة بتكمل أي لوك ❤️ الخامات ممتازة جداً والتصميمات متنوعة ❤️", "image": ""},
- {"name": "Abeer Maher", "rating": 5, "text": "جيبت من عندهم 3 شنط بصراحه خامتهم حلوه اوى ليا و لبناتى اسعارهم حلوه و الخامات ممتازه بصراحه مستنية الكولكشن الجديد من عندهم", "image": ""},
- {"name": "Rania Youssef", "rating": 5, "text": "بجد الحاجه شكرا الشنطه و الاكسسوارات كله تحفه الشنطه خامتها تجنن بجد تسلم ايدك و الاكسسوارات كمان تحفه", "image": ""},
- {"name": "Rotailla Mezo", "rating": 5, "text": "من احسن الصفحات إلى اتعاملت معاهم خامه ممتازه و سرعه فى الرد و المنتجات وصلتلى منتهى السرعه وزي الصور و احسن كمان", "image": ""},
- {"name": "Nona Nona", "rating": 5, "text": "حقيقى من اكتر الصفحات مصدقيه في التعامل وحاجاات كوالتى عالى اوي جيبت منهم شنطه تحفه و اكسسوارات جميله جدا انا حاجاتي خلاص هاتبقى من عندهم", "image": ""},
- {"name": "Aya Yoyo", "rating": 5, "text": "من احسن البيدجاات في التعامل و حاجاتهم فعلا زي الصور وخامه حلوه جدا و مستنيه الكوليكشن الجديد", "image": ""}
+  {"name": "aia", "rating": 5, "text": "ماشاء الله، الشنطة جميلة أوي وخامتها تحفة، شكراً لذوقكم وتعاملكم الراقي حقيقي 💜.", "image": "https://res.cloudinary.com/erm2i3i8/image/upload/v1794595280/alora.bag.webp"},
+  {"name": "Dina Ebrahim", "rating": 5, "text": "ماشاء الله ♥ مكان ثقة وحاجتكم حلوة اوى هافضل اجيب منكم ع طول 💕💕💕💕", "image": ""},
+  {"name": "Menna Allah", "rating": 5, "text": "بجد من أشيك و أفخم صفحات الإكسسوارات اللي شفتها ❤️ كل قطعة تم اختيارها بذوق جميل جداً وتفاصيلها مميزة جداً هيا فعلاً لمسة أناقة بتكمل أي لوك ❤️ الخامات ممتازة جداً والتصميمات متنوعة ❤️", "image": ""},
+  {"name": "Abeer Maher", "rating": 5, "text": "جيبت من عندهم 3 شنط بصراحه خامتهم حلوه اوى ليا و لبناتى اسعارهم حلوه و الخامات ممتازه بصراحه مستنية الكولكشن الجديد من عندهم", "image": ""},
+  {"name": "Rania Youssef", "rating": 5, "text": "بجد الحاجه شكرا الشنطه و الاكسسوارات كله تحفه الشنطه خامتها تجنن بجد تسلم ايدك و الاكسسوارات كمان تحفه", "image": ""},
+  {"name": "Rotailla Mezo", "rating": 5, "text": "من احسن الصفحات إلى اتعاملت معاهم خامه ممتازه و سرعه فى الرد و المنتجات وصلتلى منتهى السرعه وزي الصور و احسن كمان", "image": ""},
+  {"name": "Nona Nona", "rating": 5, "text": "حقيقى من اكتر الصفحات مصدقيه في التعامل وحاجاات كوالتى عالى اوي جيبت منهم شنطه تحفه و اكسسوارات جميله جدا انا حاجاتي خلاص هاتبقى من عندهم", "image": ""},
+  {"name": "Aya Yoyo", "rating": 5, "text": "من احسن البيدجاات في التعامل و حاجاتهم فعلا زي الصور وخامه حلوه جدا و مستنيه الكولكشن الجديد", "image": ""}
 ];
 (function(){const r=REVIEWS.filter(x=>x.text);if(!r.length)return;
 document.getElementById("rvReel").innerHTML=r.map(x=>`<div class="rv">${x.image?`<img src="${x.image}" alt="${x.name}" loading="lazy" referrerpolicy="no-referrer">`:""}<div class="top">${x.name}${GLOGO}</div><div class="st">${"★".repeat(x.rating||5)}</div><p>${x.text}</p></div>`).join("");
 document.getElementById("reviews").hidden=false})();
 </script>
 <footer><div class="wrap">
- <div class="fcols">
- <div><div class="brand" style="font-size:17px">Black &amp; White <span>Alora</span></div><p id="brandP" style="font-size:13px;color:var(--mut);margin-top:8px"></p></div>
- <div><a href="#" class="trkb" data-track>تتبّعي طلبك 📦</a><a class="about" id="aboutLink" href="about.html"></a><details class="acc" id="accInfo"><summary id="tInfo"></summary>
- <a class="flink" href="shipping.html" id="lShip"></a><a class="flink" href="privacy.html" id="lPriv"></a><a class="flink" href="returns.html" id="lRet"></a></details></div>
- <div><h4 id="tContact"></h4><div class="soc" id="soc"></div></div>
- </div>
- <div class="copy"><div id="copyLine"></div><div style="font-size:10px;font-weight:300;opacity:.65;margin-top:3px;letter-spacing:.02em">بلاك آند وايت التجارية</div></div>
+  <div class="fcols">
+    <div><div class="brand" style="font-size:17px">Black &amp; White <span>Alora</span></div><p id="brandP" style="font-size:13px;color:var(--mut);margin-top:8px"></p></div>
+    <div><a href="#" class="trkb" data-track>تتبّعي طلبك 📦</a><a class="about" id="aboutLink" href="about.html"></a><details class="acc" id="accInfo"><summary id="tInfo"></summary>
+      <a class="flink" href="shipping.html" id="lShip"></a><a class="flink" href="privacy.html" id="lPriv"></a><a class="flink" href="returns.html" id="lRet"></a></details></div>
+    <div><h4 id="tContact"></h4><div class="soc" id="soc"></div></div>
+  </div>
+  <div class="copy"><div id="copyLine"></div><div style="font-size:10px;font-weight:300;opacity:.65;margin-top:3px;letter-spacing:.02em">بلاك آند وايت التجارية</div></div>
 </div></footer>
 
 <a class="wa" id="waFab" target="_blank" rel="noopener" aria-label="WhatsApp" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M3.5 20.5l1.2-4A8.5 8.5 0 1 1 8 19.3z"/><path fill="currentColor" stroke="none" d="M9 9.5c0 2.8 2.7 5.5 5.5 5.5l1-1.4-1.9-.9-.8.8a4.6 4.6 0 0 1-2.2-2.2l.8-.8-.9-1.9-1.5.9Z"/></svg></a>
 
 <div class="ov" id="ov"></div>
 <aside class="drawer" id="cart" aria-label="cart">
- <div class="dh"><span id="tCart"></span><button class="x" data-close aria-label="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
- <div class="db" id="cartBody"></div><div class="df" id="cartFoot"></div>
+  <div class="dh"><span id="tCart"></span><button class="x" data-close aria-label="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="db" id="cartBody"></div><div class="df" id="cartFoot"></div>
 </aside>
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mbox"><button class="mx" data-close aria-label="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div id="mIn"></div></div></div>
 <div class="lb" id="lb">
- <button class="lbn" id="lbN" style="inset-inline-start:10px">‹</button><img id="lbI" alt="" loading="lazy" decoding="async">
- <button class="lbn" id="lbP" style="inset-inline-end:10px">›</button>
- <button class="x" style="position:absolute;top:14px;inset-inline-end:14px;color:#fff;background:rgba(255,255,255,.14)" id="lbX" aria-label="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <button class="lbn" id="lbN" style="inset-inline-start:10px">‹</button><img id="lbI" alt="" loading="lazy" decoding="async">
+  <button class="lbn" id="lbP" style="inset-inline-end:10px">›</button>
+  <button class="x" style="position:absolute;top:14px;inset-inline-end:14px;color:#fff;background:rgba(255,255,255,.14)" id="lbX" aria-label="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 </div>
 <div class="toast" id="toast"></div>
 
 <script>
 const N8N_GET_URL = "https://n8n.hellolucidagency.com/webhook/alora-api/data";
 const N8N_POST_URL = "https://n8n.hellolucidagency.com/webhook/alora-api/order";
-const N8N_REVIEWS_URL = "https://n8n.hellolucidagency.com/webhook/alora-api/reviews"; // GET: جلب التقييمات المعتمدة، POST: إرسال تقييم جديد
+const N8N_REVIEWS_URL = "https://n8n.hellolucidagency.com/webhook/alora-api/reviews";
 const CFG = { WA: "1110737888", CC: "+20", EMAIL: "info@bwalora.com", STORE: "Black & White Alora" };
 
 const ALL="الكل",BEST_RE=/best[\s_\-]*sellers?/i;
 const COLS=[
- {k:"bags",key:"Category_Bags_Image",ar:"شنط",en:"Bags",re:/bag|شنط|شنطة|حقيب/i,fb:"https://images.bwalora.com/qb1cuzha/image/upload/v1791676088/508f8618-4ed6-4db8-aa7e-92260ec3e05d.jpg"},
- {k:"rings",key:"Category_Rings_Image",ar:"خواتم",en:"Rings",re:/ring|خاتم|خواتم/i,fb:"https://images.bwalora.com/qb1cuzha/image/upload/v1791675660/e0b46028-cacb-49ab-a5f2-b0cc78c1e4dc.jpg"},
- {k:"earrings",key:"Category_Earrings_Image",ar:"حلقان",en:"Earrings",re:/earring|حلق|اقراط|أقراط|حلقان/i,fb:"https://images.bwalora.com/qb1cuzha/image/upload/v1791675660/9eeb458f-2e1f-4a97-a890-17453931fcbf.jpg"},
- {k:"sets",key:"Category_Sets_Image",ar:"أطقم",en:"Sets",re:/set|طقم|أطقم|اطقم/i,fb:"https://images.bwalora.com/qb1cuzha/image/upload/v1791675164/luxury-gold-jewelry-sets-black-and-white-alora.png"}
+  {k:"bags",key:"Category_Bags_Image",ar:"شنط",en:"Bags",re:/bag|شنط|شنطة|حقيب/i,fb:"https://images.bwalora.com/qb1cuzha/image/upload/v1791676088/508f8618-4ed6-4db8-aa7e-92260ec3e05d.jpg"},
+  {k:"rings",key:"Category_Rings_Image",ar:"خواتم",en:"Rings",re:/ring|خاتم|خواتم/i,fb:"https://images.bwalora.com/qb1cuzha/image/upload/v1791675660/e0b46028-cacb-49ab-a5f2-b0cc78c1e4dc.jpg"},
+  {k:"earrings",key:"Category_Earrings_Image",ar:"حلقان",en:"Earrings",re:/earring|حلق|اقراط|أقراط|حلقان/i,fb:"https://images.bwalora.com/qb1cuzha/image/upload/v1791675660/9eeb458f-2e1f-4a97-a890-17453931fcbf.jpg"},
+  {k:"sets",key:"Category_Sets_Image",ar:"أطقم",en:"Sets",re:/set|طقم|أطقم|اطقم/i,fb:"https://images.bwalora.com/qb1cuzha/image/upload/v1791675164/luxury-gold-jewelry-sets-black-and-white-alora.png"}
 ];
 const PH="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500"><rect width="100%" height="100%" fill="#ECE9E2"/><text x="50%" y="52%" fill="#8a857a" font-family="serif" font-size="24" text-anchor="middle" letter-spacing="4">ALORA</text></svg>');
 const I={
- heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10.1A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20Z"/></svg>',
- heartF:'<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10.1A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20Z"/></svg>',
- wa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M3.5 20.5l1.2-4A8.5 8.5 0 1 1 8 19.3z"/><path fill="currentColor" stroke="none" d="M9 9.5c0 2.8 2.7 5.5 5.5 5.5l1-1.4-1.9-.9-.8.8a4.6 4.6 0 0 1-2.2-2.2l.8-.8-.9-1.9-1.5.9Z"/></svg>',
- fb:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.2h2.4l.4-2.9h-2.8V9.2c0-.8.3-1.4 1.4-1.4h1.5V5.2c-.3 0-1.1-.1-2.1-.1-2.1 0-3.5 1.3-3.5 3.6v2.2H8.5v2.9h2.4V21z"/></svg>',
- ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.9"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor"/></svg>',
- tt:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.2 3h2.6c.3 2.2 1.8 3.8 4 4v2.7c-1.5 0-2.9-.5-4-1.3v6.1a5.5 5.5 0 1 1-5.5-5.5c.3 0 .6 0 .9.1v2.8a2.8 2.8 0 1 0 2 2.7V3z"/></svg>',
- mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg>',
- parcel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8.5 12 4 3 8.5v7L12 20l9-4.5v-7Z"/><path d="M3 8.5 12 13l9-4.5"/><path d="M12 13v7"/><path d="M7.5 6.25 16.5 10.75"/></svg>'
+  heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10.1A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20Z"/></svg>',
+  heartF:'<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10.1A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20Z"/></svg>',
+  wa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M3.5 20.5l1.2-4A8.5 8.5 0 1 1 8 19.3z"/><path fill="currentColor" stroke="none" d="M9 9.5c0 2.8 2.7 5.5 5.5 5.5l1-1.4-1.9-.9-.8.8a4.6 4.6 0 0 1-2.2-2.2l.8-.8-.9-1.9-1.5.9Z"/></svg>',
+  fb:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.2h2.4l.4-2.9h-2.8V9.2c0-.8.3-1.4 1.4-1.4h1.5V5.2c-.3 0-1.1-.1-2.1-.1-2.1 0-3.5 1.3-3.5 3.6v2.2H8.5v2.9h2.4V21z"/></svg>',
+  ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.9"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor"/></svg>',
+  tt:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.2 3h2.6c.3 2.2 1.8 3.8 4 4v2.7c-1.5 0-2.9-.5-4-1.3v6.1a5.5 5.5 0 1 1-5.5-5.5c.3 0 .6 0 .9.1v2.8a2.8 2.8 0 1 0 2 2.7V3z"/></svg>',
+  mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg>',
+  parcel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8.5 12 4 3 8.5v7L12 20l9-4.5v-7Z"/><path d="M3 8.5 12 13l9-4.5"/><path d="M12 13v7"/><path d="M7.5 6.25 16.5 10.75"/></svg>'
 };
 const D={
- ar:{heroH:"ذوقك الفريد.. في قطعة تعبّر عنك",heroP:"تشكيلة أوربية عصرية تناسب كل خروجة ومناسبة، بلمسات متقنة تدوم معاكي.",shopNow:"تسوقي الآن",best:"الأكثر مبيعًا",swipe:"اسحبي للمزيد",cols:"التصنيفات",info:"معلومات مهمة",contact:"تواصلي معنا",cart:"سلة التسوق",search:"ابحثي باسم المنتج أو الكود...",all:"الكل",add:"أضيفي للسلة",out:"نفدت الكمية",emptyWish:"لم تضيفي أي منتج للمفضلة بعد.",emptyCat:"لا توجد منتجات مطابقة.",emptyCart:"السلة فارغة.<br>أضيفي منتجًا لتبدئي طلبك.",addWish:"أضيفي للمفضلة",inWish:"في المفضلة",orderWa:"استفسري عبر واتساب",toastAdd:"تمت الإضافة إلى السلة",toastRm:"تمت الإزالة من المفضلة",toastWish:"أضيفت إلى المفضلة",
- shipLeft:x=>`أضيفي <b>${x}</b> للحصول على شحن مجاني`,shipOk:"طلبك مؤهل للشحن المجاني",total:"المجموع",rm:"حذف",name:"الاسم",phone:"رقم الهاتف",addr:"العنوان بالتفصيل",send:"تأكيد الطلب",eName:"اكتبي الاسم الكامل.",ePhone:"اكتبي رقم موبايل صحيح.",eAddr:"اكتبي العنوان بالتفصيل.",eGov:"اختاري المحافظة.",eWa:"رقم الواتساب غير متاح.",
- mNew:"طلب جديد",mName:"الاسم",mPhone:"الهاتف",mGov:"المحافظة",mAddr:"العنوان",mItems:"المنتجات",mTotal:"المجموع",mShip:"الشحن",mFree:"مجاني",mTbd:"يُحدد لاحقاً",mDelivery:"التوصيل",mGrand:"الإجمالي",mSize:"مقاس",
- govPick:"اختاري المحافظة",govAsk:"اختاري المحافظة عشان نحسب الشحن",shipCost:x=>`الشحن: ${x}`,shipFree:"الشحن مجاني",delivery:x=>`التوصيل خلال ${x} أيام`,grand:"الإجمالي",freeNote:x=>`شحن مجاني للطلبات فوق ${x} ج.م`,
- needSize:"من فضلك اختاري المقاس",size:"المقاس",about:"🤍 خلّينا نتعرّف",pShip:"سياسة الشحن",pPriv:"سياسة الخصوصية",pRet:"سياسة الاسترجاع",rights:"جميع الحقوق محفوظة",navShop:"المنتجات",cur:"ج.م",soldOut:"نفدت الكمية",soldInCart:"بعض المنتجات في السلة نفدت كميتها، احذفيها وكمّلي طلبك.",share:"مشاركة المنتج",shareDone:"تم نسخ رابط المنتج",revTitle:"آراء العميلات",revWrite:"اكتبي تقييمك",revFirst:"كوني أول من تقيّم هذه القطعة 🤍",recTitle:"قد يعجبك أيضاً",anon:"عميلة",rvStars:"اختاري عدد النجوم.",rvName:"اكتبي اسمك.",rvPhone:"اكتبي رقم الهاتف المسجل في طلبك السابق (11 رقم).",rvNotBuyer:"التقييم متاح فقط لمن سبق لها الطلب برقم هذا الهاتف 🤍",rvBody:"اكتبي رأيك (5 أحرف على الأقل).",rvDone:"شكراً لرأيك 🤍 هيظهر بعد المراجعة.",rvDup:"سبق وقيّمتِ هذه القطعة 🤍",rvErr:"حدث خطأ، حاولي مرة أخرى.",rvSend:"إرسال التقييم",rvNamePh:"الاسم",rvPhonePh:"رقم الهاتف المسجل في الطلب (01XXXXXXXXX)",rvBodyPh:"اكتبي رأيك في القطعة...",rvPhotoBtn:"📷 أضيفي صورة للقطعة (اختياري)",rvPhotoRm:"حذف الصورة",rvClose:"إغلاق"},
- en:{heroH:"Your unique taste..",heroP:"A modern European collection for every outing.",shopNow:"Shop now",best:"Best sellers",swipe:"Swipe for more",cols:"Collections",info:"Important information",contact:"Contact us",cart:"Shopping cart",search:"Search...",all:"All",add:"Add to cart",out:"Out of stock",emptyWish:"Your wishlist is empty.",emptyCat:"No matching products.",emptyCart:"Your cart is empty.",addWish:"Add to wishlist",inWish:"In wishlist",orderWa:"Ask on WhatsApp",toastAdd:"Added to cart",toastRm:"Removed from wishlist",toastWish:"Added to wishlist",
- shipLeft:x=>`Add <b>${x}</b> for free shipping`,shipOk:"Qualifies for free shipping",total:"Total",rm:"Remove",name:"Name",phone:"Phone",addr:"Address",send:"Confirm Order",eName:"Enter full name.",ePhone:"Invalid phone.",eAddr:"Enter full address.",eGov:"Choose governorate.",eWa:"WhatsApp unavailable.",
- mNew:"New order",mName:"Name",mPhone:"Phone",mGov:"Governorate",mAddr:"Address",mItems:"Items",mTotal:"Total",mShip:"Shipping",mFree:"Free",mTbd:"TBD",mDelivery:"Delivery",mGrand:"Grand Total",mSize:"Size",
- govPick:"Choose governorate",govAsk:"Choose governorate for shipping",shipCost:x=>`Shipping: ${x}`,shipFree:"Free shipping",delivery:x=>`Delivery in ${x} days`,grand:"Grand Total",freeNote:x=>`Free shipping above ${x} EGP`,
- needSize:"Please choose a size",size:"Size",about:"🤍 Get to know us",pShip:"Shipping policy",pPriv:"Privacy policy",pRet:"Returns policy",rights:"All rights reserved",navShop:"Shop",cur:"EGP",soldOut:"Sold Out",soldInCart:"Some items in your cart are sold out. Remove them to continue.",share:"Share product",shareDone:"Product link copied",revTitle:"Customer reviews",revWrite:"Write a review",revFirst:"Be the first to review this piece 🤍",recTitle:"You may also like",anon:"Customer",rvStars:"Please choose a star rating.",rvName:"Enter your name.",rvPhone:"Enter the phone number used in your previous order.",rvNotBuyer:"Reviews are only available for verified customers who ordered with this phone number 🤍",rvBody:"Write your review (at least 5 characters).",rvDone:"Thank you 🤍 your review will appear after approval.",rvDup:"You already reviewed this piece 🤍",rvErr:"Something went wrong, please try again.",rvSend:"Submit review",rvNamePh:"Name",rvPhonePh:"Order phone number (01XXXXXXXXX)",rvBodyPh:"Write your review...",rvPhotoBtn:"📷 Add a photo of your item (optional)",rvPhotoRm:"Remove photo",rvClose:"Close"}
+  ar:{heroH:"ذوقك الفريد.. في قطعة تعبّر عنك",heroP:"تشكيلة أوربية عصرية تناسب كل خروجة ومناسبة، بلمسات متقنة تدوم معاكي.",shopNow:"تسوقي الآن",best:"الأكثر مبيعًا",swipe:"اسحبي للمزيد",cols:"التصنيفات",info:"معلومات مهمة",contact:"تواصلي معنا",cart:"سلة التسوق",search:"ابحثي باسم المنتج أو الكود...",all:"الكل",add:"أضيفي للسلة",out:"نفدت الكمية",emptyWish:"لم تضيفي أي منتج للمفضلة بعد.",emptyCat:"لا توجد منتجات مطابقة.",emptyCart:"السلة فارغة.<br>أضيفي منتجًا لتبدئي طلبك.",addWish:"أضيفي للمفضلة",inWish:"في المفضلة",orderWa:"استفسري عبر واتساب",toastAdd:"تمت الإضافة إلى السلة",toastRm:"تمت الإزالة من المفضلة",toastWish:"أضيفت إلى المفضلة",
+    shipLeft:x=>`أضيفي <b>${x}</b> للحصول على شحن مجاني`,shipOk:"طلبك مؤهل للشحن المجاني",total:"المجموع",rm:"حذف",name:"الاسم",phone:"رقم الهاتف",addr:"العنوان بالتفصيل",send:"تأكيد الطلب",eName:"اكتبي الاسم الكامل.",ePhone:"اكتبي رقم موبايل صحيح.",eAddr:"اكتبي العنوان بالتفصيل.",eGov:"اختاري المحافظة.",eWa:"رقم الواتساب غير متاح.",
+    mNew:"طلب جديد",mName:"الاسم",mPhone:"الهاتف",mGov:"المحافظة",mAddr:"العنوان",mItems:"المنتجات",mTotal:"المجموع",mShip:"الشحن",mFree:"مجاني",mTbd:"يُحدد لاحقاً",mDelivery:"التوصيل",mGrand:"الإجمالي",mSize:"مقاس",
+    govPick:"اختاري المحافظة",govAsk:"اختاري المحافظة عشان نحسب الشحن",shipCost:x=>`الشحن: ${x}`,shipFree:"الشحن مجاني",delivery:x=>`التوصيل خلال ${x} أيام`,grand:"الإجمالي",freeNote:x=>`شحن مجاني للطلبات فوق ${x} ج.م`,
+    needSize:"من فضلك اختاري المقاس",size:"المقاس",about:"🤍 خلّينا نتعرّف",pShip:"سياسة الشحن",pPriv:"سياسة الخصوصية",pRet:"سياسة الاسترجاع",rights:"جميع الحقوق محفوظة",navShop:"المنتجات",cur:"ج.م",soldOut:"نفدت الكمية",soldInCart:"بعض المنتجات في السلة نفدت كميتها، احذفيها وكمّلي طلبك.",share:"مشاركة المنتج",shareDone:"تم نسخ رابط المنتج",revTitle:"آراء العميلات",revWrite:"اكتبي تقييمك",revFirst:"كوني أول من تقيّم هذه القطعة 🤍",recTitle:"قد يعجبك أيضاً",anon:"عميلة",rvStars:"اختاري عدد النجوم.",rvName:"اكتبي اسمك.",rvPhone:"اكتبي رقم الهاتف المسجل في طلبك السابق (11 رقم).",rvNotBuyer:"التقييم متاح فقط لمن سبق لها الطلب برقم هذا الهاتف 🤍",rvBody:"اكتبي رأيك (5 أحرف على الأقل).",rvDone:"شكراً لرأيك 🤍 هيظهر بعد المراجعة.",rvDup:"سبق وقيّمتِ هذه القطعة 🤍",rvErr:"حدث خطأ، حاولي مرة أخرى.",rvSend:"إرسال التقييم",rvNamePh:"الاسم",rvPhonePh:"رقم الهاتف المسجل في الطلب (01XXXXXXXXX)",rvBodyPh:"اكتبي رأيك في القطعة...",rvPhotoBtn:"📷 أضيفي صورة للقطعة (اختياري)",rvPhotoRm:"حذف الصورة",rvClose:"إغلاق"},
+  en:{heroH:"Your unique taste..",heroP:"A modern European collection for every outing.",shopNow:"Shop now",best:"Best sellers",swipe:"Swipe for more",cols:"Collections",info:"Important information",contact:"Contact us",cart:"Shopping cart",search:"Search...",all:"All",add:"Add to cart",out:"Out of stock",emptyWish:"Your wishlist is empty.",emptyCat:"No matching products.",emptyCart:"Your cart is empty.",addWish:"Add to wishlist",inWish:"In wishlist",orderWa:"Ask on WhatsApp",toastAdd:"Added to cart",toastRm:"Removed from wishlist",toastWish:"Added to wishlist",
+    shipLeft:x=>`Add <b>${x}</b> for free shipping`,shipOk:"Qualifies for free shipping",total:"Total",rm:"Remove",name:"Name",phone:"Phone",addr:"Address",send:"Confirm Order",eName:"Enter full name.",ePhone:"Invalid phone.",eAddr:"Enter full address.",eGov:"Choose governorate.",eWa:"WhatsApp unavailable.",
+    mNew:"New order",mName:"Name",mPhone:"Phone",mGov:"Governorate",mAddr:"Address",mItems:"Items",mTotal:"Total",mShip:"Shipping",mFree:"Free",mTbd:"TBD",mDelivery:"Delivery",mGrand:"Grand Total",mSize:"Size",
+    govPick:"Choose governorate",govAsk:"Choose governorate for shipping",shipCost:x=>`Shipping: ${x}`,shipFree:"Free shipping",delivery:x=>`Delivery in ${x} days`,grand:"Grand Total",freeNote:x=>`Free shipping above ${x} EGP`,
+    needSize:"Please choose a size",size:"Size",about:"🤍 Get to know us",pShip:"Shipping policy",pPriv:"Privacy policy",pRet:"Returns policy",rights:"All rights reserved",navShop:"Shop",cur:"EGP",soldOut:"Sold Out",soldInCart:"Some items in your cart are sold out. Remove them to continue.",share:"Share product",shareDone:"Product link copied",revTitle:"Customer reviews",revWrite:"Write a review",revFirst:"Be the first to review this piece 🤍",recTitle:"You may also like",anon:"Customer",rvStars:"Please choose a star rating.",rvName:"Enter your name.",rvPhone:"Enter the phone number used in your previous order.",rvNotBuyer:"Reviews are only available for verified customers who ordered with this phone number 🤍",rvBody:"Write your review (at least 5 characters).",rvDone:"Thank you 🤍 your review will appear after approval.",rvDup:"You already reviewed this piece 🤍",rvErr:"Something went wrong, please try again.",rvSend:"Submit review",rvNamePh:"Name",rvPhonePh:"Order phone number (01XXXXXXXXX)",rvBodyPh:"Write your review...",rvPhotoBtn:"📷 Add a photo of your item (optional)",rvPhotoRm:"Remove photo",rvClose:"Close"}
 };
 
 const $=s=>document.querySelector(s);
@@ -360,125 +360,150 @@ const https=u=>String(u||"").trim().replace(/^http:\/\//i,"https://");
 const IMG_HOST="images.bwalora.com";
 const brand=u=>typeof u==="string"?u.replace(/^(?:https?:)?\/\/res\.cloudinary\.com\//i,"https://"+IMG_HOST+"/"):u;
 const optImg=(u,w)=>{if(!u)return u;u=brand(u);
- const m=u.match(/^(https:\/\/(?:res\.cloudinary\.com|images\.bwalora\.com)\/[^/]+\/image\/upload\/)(.+)$/i);
- if(m){const seg=m[2].split("/")[0],isT=/^[a-z]{1,3}_[^/]*$/i.test(seg);
- if(!isT)return m[1]+`f_auto,q_auto,c_limit,w_${w}/`+m[2];
- let t=seg;if(!/(^|,)f_/.test(t))t+=",f_auto";if(!/(^|,)q_/.test(t))t+=",q_auto";if(!/(^|,)w_/.test(t))t+=`,c_limit,w_${w}`;
- return m[1]+t+m[2].slice(seg.length)}
- if(/drive\.google\.com\/thumbnail/.test(u))return u.replace(/sz=w\d+/,`sz=w${w}`);return u};
+  const m=u.match(/^(https:\/\/(?:res\.cloudinary\.com|images\.bwalora\.com)\/[^/]+\/image\/upload\/)(.+)$/i);
+  if(m){const seg=m[2].split("/")[0],isT=/^[a-z]{1,3}_[^/]*$/i.test(seg);
+  if(!isT)return m[1]+`f_auto,q_auto,c_limit,w_${w}/`+m[2];
+  let t=seg;if(!/(^|,)f_/.test(t))t+=",f_auto";if(!/(^|,)q_/.test(t))t+=",q_auto";if(!/(^|,)w_/.test(t))t+=`,c_limit,w_${w}`;
+  return m[1]+t+m[2].slice(seg.length)}
+  if(/drive\.google\.com\/thumbnail/.test(u))return u.replace(/sz=w\d+/,`sz=w${w}`);return u};
 function imgFail(el){const s=el.currentSrc||el.src||"";console.warn("[IMG FAIL]",s);el.setAttribute("data-nobrand","1");
- if(!el.dataset.r1&&s.indexOf("images.bwalora.com")>-1){el.dataset.r1="1";el.src=s.replace("images.bwalora.com","res.cloudinary.com");return}
- const x=s.replace(/(\/image\/upload\/)[a-z]{1,3}_[^/]*\//i,"$1");
- if(!el.dataset.r2&&x!==s){el.dataset.r2="1";el.src=x;return}
- el.onerror=null;el.src=PH}
+  if(!el.dataset.r1&&s.indexOf("images.bwalora.com")>-1){el.dataset.r1="1";el.src=s.replace("images.bwalora.com","res.cloudinary.com");return}
+  const x=s.replace(/(\/image\/upload\/)[a-z]{1,3}_[^/]*\//i,"$1");
+  if(!el.dataset.r2&&x!==s){el.dataset.r2="1";el.src=x;return}
+  el.onerror=null;el.src=PH}
 const img=(src,w,attrs="")=>`<img src="${esc(optImg(src||PH,w))}" loading="lazy" decoding="async" draggable="false" referrerpolicy="no-referrer" ${attrs} onerror="imgFail(this)">`;
 
 function fixImg(u){
- u=String(u||"").trim().replace(/^["'\s]+|["'\s]+$/g,"");if(!u)return"";if(u.startsWith("//"))u="https:"+u;if(!/^https?:\/\//i.test(u))return"";
- u=brand(https(u));const d=u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=|thumbnail\?id=)([\w-]+)/i);
- if(d)return`https://drive.google.com/thumbnail?id=${d[1]}&sz=w1000`;
- try{return encodeURI(decodeURI(u))}catch{return u.replace(/\s/g,"%20")}
+  u=String(u||"").trim().replace(/^["'\s]+|["'\s]+$/g,"");if(!u)return"";if(u.startsWith("//"))u="https:"+u;if(!/^https?:\/\//i.test(u))return"";
+  u=brand(https(u));const d=u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=|thumbnail\?id=)([\w-]+)/i);
+  if(d)return`https://drive.google.com/thumbnail?id=${d[1]}&sz=w1000`;
+  try{return encodeURI(decodeURI(u))}catch{return u.replace(/\s/g,"%20")}
 }
 const splitImgs=s=>String(s||"").split(/\s*(?:\n|\||;)\s*|,\s*(?=https?:\/\/|\/\/)/).map(fixImg).filter(Boolean);
 
-/* ===== تحليل عمود Color_Images: "أسود: https://... | أوف وايت: https://... | برغندي: https://..." ===== */
-function parseColorImages(raw) {
- const map = {};
- if (!raw) return map;
- if (typeof raw === "object" && !Array.isArray(raw)) {
-  for (const [k, v] of Object.entries(raw)) { const u = fixImg(v); if (k && u) map[normColor(k)] = u; }
+/* ===== بناء خريطة صور الألوان ديناميكياً من Main_Image ثم Gallery_Images بالترتيب ===== */
+function buildDynamicColorMap(colors, allImgs) {
+  const map = {};
+  const validImgs = (allImgs || []).filter(u => u && u !== PH);
+  (colors || []).forEach((c, idx) => {
+    const k = normColor(c);
+    if (k && validImgs[idx]) {
+      map[k] = validImgs[idx];
+    }
+  });
   return map;
- }
- const str = String(raw).trim();
- if (!str) return map;
- if (str.startsWith("{")) {
-  try { return parseColorImages(JSON.parse(str)); } catch (_) {}
- }
- str.split(/\s*(?:\n|\||;)\s*/).forEach(part => {
-  const m = part.match(/^([^:]+?)\s*:\s*(https?:\/\/.+|\/\/.+)$/i);
-  if (m) {
-   const cKey = normColor(m[1]);
-   const u = fixImg(m[2]);
-   if (cKey && u) map[cKey] = u;
+}
+
+/* ===== دمج الصفوف المنفصلة لنفس المنتج (نفس الاسم والسعر وألوان مختلفة) ديناميكياً ===== */
+function mergeColorVariants(products) {
+  const out = [];
+  const byKey = new Map();
+  for (const p of products) {
+    const key = norm(p.name) + "::" + p.price + "::" + norm(p.cat);
+    const canMerge = p.name && p.colors.length === 1 && p.imgs[0] && p.imgs[0] !== PH;
+    if (canMerge && byKey.has(key)) {
+      const base = byKey.get(key);
+      const cName = p.colors[0];
+      const cNorm = normColor(cName);
+      if (!base.colors.some(x => normColor(x) === cNorm)) {
+        base.colors.push(cName);
+        const variantMain = p.imgs[0];
+        if (!base.imgs.includes(variantMain)) {
+          base.imgs.push(variantMain);
+        }
+        p.imgs.slice(1).forEach(u => {
+          if (u && u !== PH && !base.imgs.includes(u)) base.imgs.push(u);
+        });
+        base.colorMap[cNorm] = variantMain;
+        if (p.stock === "in_stock") base.stock = "in_stock";
+        if (p.best) base.best = true;
+      }
+    } else {
+      out.push(p);
+      if (canMerge && !byKey.has(key)) {
+        byKey.set(key, p);
+      }
+    }
   }
- });
- return map;
+  return out;
 }
 
 async function loadStoreDataFromN8N() {
- const cp = ls.get("alora_cached_products", null);
- const hadCache = Array.isArray(cp) && cp.length > 0;
- if (hadCache) {
- P = cp; S = ls.get("alora_cached_settings", {}); SHIP = ls.get("alora_cached_shipping", []); RV = ls.get("alora_cached_reviews", []);
- renderAll();
- }
- try {
- const res = await fetch(N8N_GET_URL);
- if (!res.ok) throw new Error("Network response was not ok");
- let raw = await res.json();
- if (Array.isArray(raw)) raw = raw[0];
- if (raw && raw.json) raw = raw.json;
- const data = raw || {};
+  const cp = ls.get("alora_cached_products", null);
+  const hadCache = Array.isArray(cp) && cp.length > 0;
+  if (hadCache) {
+    P = cp; S = ls.get("alora_cached_settings", {}); SHIP = ls.get("alora_cached_shipping", []); RV = ls.get("alora_cached_reviews", []);
+    renderAll();
+  }
+  try {
+    const res = await fetch(N8N_GET_URL);
+    if (!res.ok) throw new Error("Network response was not ok");
+    let raw = await res.json();
+    if (Array.isArray(raw)) raw = raw[0];
+    if (raw && raw.json) raw = raw.json;
+    const data = raw || {};
 
- let rawProds = data.products || (Array.isArray(data) ? data : []);
+    let rawProds = data.products || (Array.isArray(data) ? data : []);
 
- P = rawProds.map((item, idx) => {
- let mainImg = fixImg(item.Main_Image || item.image || item.img);
- let galImgs = splitImgs(item.Gallery_Images || item.gallery);
- let colorMap = parseColorImages(item.Color_Images || item.color_images || item["صور_الألوان"]);
- let colorUrls = Object.values(colorMap);
- let allImgs = [...new Set([mainImg, ...colorUrls, ...galImgs].filter(Boolean))];
- if(!allImgs.length) allImgs = [PH];
+    const mappedProds = rawProds.map((item, idx) => {
+      let mainImg = fixImg(item.Main_Image || item.image || item.img);
+      let galImgs = splitImgs(item.Gallery_Images || item.gallery);
+      let allImgs = [...new Set([mainImg, ...galImgs].filter(Boolean))];
+      if(!allImgs.length) allImgs = [PH];
+      const colors = splitList(item.Colors ?? item.Color ?? item.colors ?? item.color ?? item["الألوان"] ?? item["اللون"]);
+      const colorMap = buildDynamicColorMap(colors, allImgs);
 
- return {
- id: String(item.row_number || item.id || item.Id || idx + 1),
- code: String(item.Code ?? item.code ?? ((Object.entries(item).find(([k]) => k.replace(/[\s\uFEFF]/g, "").toLowerCase() === "code") || [])[1]) ?? "").trim(),
- alt: item.Main_Image_Alt || item.alt || "",
- name: item.Name || item.name || "",
- price: num(item.Price || item.price || 0),
- sale: item.Discount_Price ? num(item.Discount_Price) : null,
- cat: item.Category || item.category || "",
- desc: item.Description || item.desc || "",
- imgs: allImgs,
- colorMap: colorMap,
- sizes: item.Size ? String(item.Size).split(',').map(s => s.trim()).filter(Boolean) : [],
- colors: splitList(item.Colors ?? item.Color ?? item.colors ?? item.color ?? item["الألوان"] ?? item["اللون"]),
- stock: stockOf(item),
- best: /^(yes|true|1|y|نعم)$/i.test(String(item.Best_Seller || item.best_seller || "").trim()),
- featured: String(item.Featured || item.featured || "").toLowerCase() === "true"
- };
- });
+      return {
+        id: String(item.row_number || item.id || item.Id || idx + 1),
+        code: String(item.Code ?? item.code ?? ((Object.entries(item).find(([k]) => k.replace(/[\s\uFEFF]/g, "").toLowerCase() === "code") || [])[1]) ?? "").trim(),
+        alt: item.Main_Image_Alt || item.alt || "",
+        name: item.Name || item.name || "",
+        price: num(item.Price || item.price || 0),
+        sale: item.Discount_Price ? num(item.Discount_Price) : null,
+        cat: item.Category || item.category || "",
+        desc: item.Description || item.desc || "",
+        imgs: allImgs,
+        colorMap: colorMap,
+        sizes: item.Size ? String(item.Size).split(',').map(s => s.trim()).filter(Boolean) : [],
+        colors: colors,
+        stock: stockOf(item),
+        best: /^(yes|true|1|y|نعم)$/i.test(String(item.Best_Seller || item.best_seller || "").trim()),
+        featured: String(item.Featured || item.featured || "").toLowerCase() === "true"
+      };
+    });
 
- let rawSettings = data.settings || data.Settings || data.config || {};
- if (typeof rawSettings === "string") { try { rawSettings = JSON.parse(rawSettings); } catch (_) { rawSettings = {}; } }
- const setRows = Array.isArray(rawSettings) ? rawSettings : [rawSettings];
- S = {};
- setRows.forEach(r => {
- r = (r && r.json) ? r.json : r;
- if (!r || typeof r !== "object") return;
- const k = r.Key ?? r.key ?? r.Name ?? r.name ?? r.Setting ?? r.setting;
- const v = r.Value ?? r.value;
- if (k !== undefined && v !== undefined && Object.keys(r).length <= 3) S[norm(k)] = v;
- else for (const key in r) S[norm(key)] = r[key];
- });
- if (!Object.keys(S).length) { for (const key in data) { if (data[key] !== null && typeof data[key] !== "object") S[norm(key)] = data[key]; } }
- SHIP = data.shipping || [];
- if (data.reviews || data.Reviews) RV = parseReviews(data.reviews || data.Reviews);
- const sig = JSON.stringify([P, S, SHIP, RV]);
- const changed = !hadCache || sig !== ls.get("alora_cache_sig", "");
- ls.set("alora_cached_products", P);
- ls.set("alora_cached_settings", S);
- ls.set("alora_cached_shipping", SHIP);
- ls.set("alora_cached_reviews", RV);
- ls.set("alora_cache_sig", sig);
- if (changed) renderAll();
- } catch (e) {
- console.warn("Error loading from n8n, using cache", e);
- P = ls.get("alora_cached_products", []);
- S = ls.get("alora_cached_settings", {});
- SHIP = ls.get("alora_cached_shipping", []); RV = ls.get("alora_cached_reviews", []);
- if (!hadCache) renderAll();
- }
+    P = mergeColorVariants(mappedProds);
+
+    let rawSettings = data.settings || data.Settings || data.config || {};
+    if (typeof rawSettings === "string") { try { rawSettings = JSON.parse(rawSettings); } catch (_) { rawSettings = {}; } }
+    const setRows = Array.isArray(rawSettings) ? rawSettings : [rawSettings];
+    S = {};
+    setRows.forEach(r => {
+      r = (r && r.json) ? r.json : r;
+      if (!r || typeof r !== "object") return;
+      const k = r.Key ?? r.key ?? r.Name ?? r.name ?? r.Setting ?? r.setting;
+      const v = r.Value ?? r.value;
+      if (k !== undefined && v !== undefined && Object.keys(r).length <= 3) S[norm(k)] = v;
+      else for (const key in r) S[norm(key)] = r[key];
+    });
+    if (!Object.keys(S).length) { for (const key in data) { if (data[key] !== null && typeof data[key] !== "object") S[norm(key)] = data[key]; } }
+    SHIP = data.shipping || [];
+    if (data.reviews || data.Reviews) RV = parseReviews(data.reviews || data.Reviews);
+    const sig = JSON.stringify([P, S, SHIP, RV]);
+    const changed = !hadCache || sig !== ls.get("alora_cache_sig", "");
+    ls.set("alora_cached_products", P);
+    ls.set("alora_cached_settings", S);
+    ls.set("alora_cached_shipping", SHIP);
+    ls.set("alora_cached_reviews", RV);
+    ls.set("alora_cache_sig", sig);
+    if (changed) renderAll();
+  } catch (e) {
+    console.warn("Error loading from n8n, using cache", e);
+    P = ls.get("alora_cached_products", []);
+    S = ls.get("alora_cached_settings", {});
+    SHIP = ls.get("alora_cached_shipping", []); RV = ls.get("alora_cached_reviews", []);
+    if (!hadCache) renderAll();
+  }
 }
 
 const gOf=x=>x.gov||x.Governorate||x["المحافظة"]||x["المحافظه"]||x["محافظة"]||x["المنطقة"]||"";
@@ -497,39 +522,42 @@ function track(ev,d={}){try{const v=d.value??(d.price?eff(d):0),ids=d.ids||[d.id
 const WA_NUMBER="201110737888";
 function waNum(){return WA_NUMBER}
 const payCfg=()=>{
- const iu=String(sv("InstaPay_User")||"bwalora@instapay").trim(),il=String(sv("InstaPay_Link")||"https://ipn.eg/S/bwalora/instapay/1xjPo6").trim();
- let wn=String(sv("Wallet_Number")||"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g,"");if(wn.length===12&&wn.startsWith("20"))wn="0"+wn.slice(2);else if(wn.length===10&&wn[0]==="1")wn="0"+wn;
- const cu=String(sv("Card_Payment_Url")||"").trim(),card=/^(yes|true|1|y|نعم)$/i.test(String(sv("Card_Payment_Enabled")||"").trim())&&/^https?:\/\//i.test(cu);
- return{iu,il:/^https?:\/\//i.test(il)?il:"https://ipn.eg/S/bwalora/instapay/1xjPo6",wn,card,cu};
+  const iu=String(sv("InstaPay_User")||"bwalora@instapay").trim(),il=String(sv("InstaPay_Link")||"https://ipn.eg/S/bwalora/instapay/1xjPo6").trim();
+  let wn=String(sv("Wallet_Number")||"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g,"");if(wn.length===12&&wn.startsWith("20"))wn="0"+wn.slice(2);else if(wn.length===10&&wn[0]==="1")wn="0"+wn;
+  const cu=String(sv("Card_Payment_Url")||"").trim(),card=/^(yes|true|1|y|نعم)$/i.test(String(sv("Card_Payment_Enabled")||"").trim())&&/^https?:\/\//i.test(cu);
+  return{iu,il:/^https?:\/\//i.test(il)?il:"https://ipn.eg/S/bwalora/instapay/1xjPo6",wn,card,cu};
 };
 const localNum=()=>{const n=waNum();return n.startsWith("20")?"0"+n.slice(2):n};
 let PAY="cod";
 let DISC=ls.get("alora_disc",null);
-/* ===== الألوان + التبديل التلقائي للصورة عند اختيار اللون ===== */
+
+/* ===== الألوان + التبديل الديناميكي لصورة كل لون ===== */
 let curColor="";
 const colorsOf=p=>p.colors||[];
 const needColor=p=>colorsOf(p).length>1;
 const splitList=v=>String(v||"").split(/[,،;|\n]+/).map(x=>x.trim()).filter(Boolean);
 const COLOR_MAP=[["كحلي","#1c2a4a"],["navy","#1c2a4a"],["سماوي","#7ec8e3"],["تركواز","#2bb3b1"],["زيتي","#6b6b2f"],["برغندي","#6d1f2f"],["برجندي","#6d1f2f"],["نبيتي","#6d1f2f"],["خمري","#6d1f2f"],["burgundy","#6d1f2f"],["اوف وايت","#f5f0e6"],["off white","#f5f0e6"],["off-white","#f5f0e6"],["روز جولد","#d9a08f"],["شامبين","#ecd9b5"],["كريمي","#f3ead7"],["cream","#f3ead7"],["فوشيا","#c2185b"],
- ["اسود","#1f1d1b"],["black","#1f1d1b"],["ابيض","#fbfaf7"],["white","#fbfaf7"],["بيج","#d9c3a0"],["beige","#d9c3a0"],["بني","#6b4a2f"],["brown","#6b4a2f"],["جملي","#b8864b"],["camel","#b8864b"],["احمر","#b3261e"],["red","#b3261e"],["وردي","#e8a9b7"],["pink","#e8a9b7"],["ازرق","#2f5fa7"],["blue","#2f5fa7"],["اخضر","#3f7d4e"],["green","#3f7d4e"],["اصفر","#e9c740"],["yellow","#e9c740"],["برتقالي","#e8832a"],["orange","#e8832a"],["بنفسجي","#6a3d8f"],["purple","#6a3d8f"],["موف","#9b7bb6"],["mauve","#9b7bb6"],["رمادي","#8a8a8a"],["grey","#8a8a8a"],["gray","#8a8a8a"],["ذهبي","#c9a84c"],["جولد","#c9a84c"],["gold","#c9a84c"],["فضي","#c0c0c0"],["سيلفر","#c0c0c0"],["silver","#c0c0c0"]];
+  ["اسود","#1f1d1b"],["black","#1f1d1b"],["ابيض","#fbfaf7"],["white","#fbfaf7"],["بيج","#d9c3a0"],["beige","#d9c3a0"],["بني","#6b4a2f"],["brown","#6b4a2f"],["جملي","#b8864b"],["camel","#b8864b"],["احمر","#b3261e"],["red","#b3261e"],["وردي","#e8a9b7"],["pink","#e8a9b7"],["ازرق","#2f5fa7"],["blue","#2f5fa7"],["اخضر","#3f7d4e"],["green","#3f7d4e"],["اصفر","#e9c740"],["yellow","#e9c740"],["برتقالي","#e8832a"],["orange","#e8832a"],["بنفسجي","#6a3d8f"],["purple","#6a3d8f"],["موف","#9b7bb6"],["mauve","#9b7bb6"],["رمادي","#8a8a8a"],["grey","#8a8a8a"],["gray","#8a8a8a"],["ذهبي","#c9a84c"],["جولد","#c9a84c"],["gold","#c9a84c"],["فضي","#c0c0c0"],["سيلفر","#c0c0c0"],["silver","#c0c0c0"]];
 const swatch=c=>{const n=normColor(c);const h=COLOR_MAP.find(([k])=>n.indexOf(k)>-1);return h?h[1]:""};
 const cdots=p=>colorsOf(p).length?`<div class="cdots" aria-label="${LANG==="en"?"Available colors":"الألوان المتاحة"}">${colorsOf(p).map(c=>`<i title="${esc(c)}" style="background:${swatch(c)||"#d9d4c9"}"></i>`).join("")}</div>`:"";
 function pickColor(btn){
- curColor=btn.dataset.color;
- document.querySelectorAll("#colors button").forEach(c=>{const on=c===btn;c.classList.toggle("on",on);c.setAttribute("aria-checked",on)});
- $("#clErr").textContent="";
- const p=byId(curId);
- if(p&&p.colorMap){
-  const mappedUrl=p.colorMap[normColor(curColor)];
-  if(mappedUrl&&p.imgs){
-   const idx=p.imgs.indexOf(mappedUrl);
-   const g=$("#gal");
-   if(idx>-1&&g){
-    g.scrollTo({left:(LANG==="en"?1:-1)*g.clientWidth*idx,behavior:"smooth"});
-    document.querySelectorAll("#th button").forEach((b,k)=>b.classList.toggle("on",k===idx));
-   }
+  curColor=btn.dataset.color;
+  document.querySelectorAll("#colors button").forEach(c=>{const on=c===btn;c.classList.toggle("on",on);c.setAttribute("aria-checked",on)});
+  $("#clErr").textContent="";
+  const p=byId(curId);
+  if(p){
+    const cNorm=normColor(curColor);
+    const cIdx=colorsOf(p).findIndex(c=>normColor(c)===cNorm);
+    const mappedUrl=(p.colorMap&&p.colorMap[cNorm])||(cIdx>-1&&p.imgs&&p.imgs[cIdx])||"";
+    if(mappedUrl&&p.imgs){
+      const idx=p.imgs.indexOf(mappedUrl);
+      const g=$("#gal");
+      if(idx>-1&&g){
+        g.scrollTo({left:(LANG==="en"?1:-1)*g.clientWidth*idx,behavior:"smooth"});
+        document.querySelectorAll("#th button").forEach((b,k)=>b.classList.toggle("on",k===idx));
+      }
+    }
   }
- }
 }
 function copyTxt(txt,btn){const ok=()=>{if(btn){const o=btn.textContent;btn.textContent=LANG==="en"?"Copied ✓":"تم النسخ ✓";setTimeout(()=>btn.textContent=o,1600)}};if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(ok,()=>{})}else{const t=document.createElement("textarea");t.value=txt;t.style.cssText="position:fixed;opacity:0";document.body.appendChild(t);t.select();try{document.execCommand("copy");ok()}catch(e){}t.remove()}}
 const href=v=>!v?"#":/^https?:\/\//i.test(v)?https(v):"https://"+v.replace(/^\/+/,"");
@@ -537,15 +565,15 @@ const href=v=>!v?"#":/^https?:\/\//i.test(v)?https(v):"https://"+v.replace(/^\/+
 function applyHead(){const fav=fixImg(sv("Favicon_URL"));if(fav)document.querySelectorAll('link[rel~="icon"],link[rel="apple-touch-icon"]').forEach(l=>l.href=fav);const sh=fixImg(sv("Share_Image_URL"));if(sh)["og:image","twitter:image"].forEach(k=>{const m=document.querySelector(`meta[property="${k}"],meta[name="${k}"]`);if(m)m.content=sh})}
 
 function promoText(){
- const arRaw=sv("shipping_promo");
- if(!arRaw)return"";
- if(LANG!=="en")return arRaw;
- const enCustom=sv("shipping_promo_en");
- if(enCustom)return enCustom;
- if(/48/.test(arRaw)&&/القاهرة|الجيزة/.test(arRaw))return"Express 48H Delivery (2–3 Days) · Cairo & Giza";
- if(/القاهرة|الجيزة/.test(arRaw))return"Fast Delivery to Cairo & Giza";
- if(/مجاني/.test(arRaw))return"Complimentary Express Shipping";
- return arRaw;
+  const arRaw=sv("shipping_promo");
+  if(!arRaw)return"";
+  if(LANG!=="en")return arRaw;
+  const enCustom=sv("shipping_promo_en");
+  if(enCustom)return enCustom;
+  if(/48/.test(arRaw)&&/القاهرة|الجيزة/.test(arRaw))return"Express 48H Delivery (2–3 Days) · Cairo & Giza";
+  if(/القاهرة|الجيزة/.test(arRaw))return"Fast Delivery to Cairo & Giza";
+  if(/مجاني/.test(arRaw))return"Complimentary Express Shipping";
+  return arRaw;
 }
 
 function applyLang(){const ar=LANG!=="en";document.documentElement.lang=LANG;document.documentElement.dir=ar?"rtl":"ltr";document.title=ar?"Black & White Alora | شنط وإكسسوارات ترندي":"Black & White Alora | Luxury Bags & Accessories";$("#langBtn").textContent=ar?"EN":"عربي";$("#heroT").textContent=(ar?sv("Hero_Title"):sv("Hero_Title_EN"))||T("heroH");$("#heroS").textContent=(ar?sv("Hero_Subtitle"):sv("Hero_Subtitle_EN"))||T("heroP");$("#brandP").textContent=(ar?sv("Footer_Text"):"")||T("brandP");const set=(id,k)=>$(id).textContent=T(k);set("#heroBtn","shopNow");set("#tBest","best");set("#tSwipe","swipe");set("#tCols","cols");set("#tInfo","info");set("#tContact","contact");set("#tCart","cart");set("#aboutLink","about");set("#lShip","pShip");set("#lPriv","pPriv");set("#lRet","pRet");$("#q").placeholder=T("search");$("#nav").innerHTML=`<a href="#best">${T("best")}</a><a href="#cols">${T("cols")}</a><a href="#shop">${T("navShop")}</a>`;const a=sv("Announcement_Text"),e=$("#ann");if(a){e.textContent=a;e.hidden=false}else e.hidden=true;const sp=$("#shipPromo"),pt=promoText();if(pt){sp.innerHTML=`${I.parcel}<span>${esc(pt)}</span>`;sp.hidden=false}else{sp.innerHTML="";sp.hidden=true}}
@@ -567,7 +595,7 @@ const saveCart=()=>ls.set("alora_cart",cart);
 const cartTotal=()=>cart.reduce((s,i)=>{const p=byId(i.id);return s+(p?eff(p)*i.q:0)},0);
 
 function handleAddToCartDirect(id){const p=byId(id);if(!p||p.stock==='out_of_stock')return;if(needSize(p)||needColor(p)){openProduct(id)}else{addToCart(id,"")}}
-function addToCart(id,size,color){const p=byId(id);if(!p||p.stock==='out_of_stock')return false;if(needSize(p)&&!size)return false;color=color||(colorsOf(p).length===1?colorsOf(p)[0]:"");if(needColor(p)&&!color)return false;const colorImg=(p.colorMap&&color&&p.colorMap[normColor(color)])||"";const it=cart.find(i=>i.id===id&&(i.size||"")===(size||"")&&(i.color||"")===(color||""));it?it.q++:cart.push({id,q:1,size:size||"",color:color||"",colorImg,sku:[id,size,color].filter(Boolean).join("-")});saveCart();track("AddToCart",p);renderCart();toast(T("toastAdd"));window.dpTrigger&&dpTrigger("add");return true}
+function addToCart(id,size,color){const p=byId(id);if(!p||p.stock==='out_of_stock')return false;if(needSize(p)&&!size)return false;color=color||(colorsOf(p).length===1?colorsOf(p)[0]:"");if(needColor(p)&&!color)return false;const cNorm=normColor(color);const cIdx=colorsOf(p).findIndex(c=>normColor(c)===cNorm);const colorImg=(p.colorMap&&cNorm&&p.colorMap[cNorm])||(cIdx>-1&&p.imgs&&p.imgs[cIdx])||"";const it=cart.find(i=>i.id===id&&(i.size||"")===(size||"")&&(i.color||"")===(color||""));it?it.q++:cart.push({id,q:1,size:size||"",color:color||"",colorImg,sku:[id,size,color].filter(Boolean).join("-")});saveCart();track("AddToCart",p);renderCart();toast(T("toastAdd"));window.dpTrigger&&dpTrigger("add");return true}
 
 function renderCart(){if(!P.length)return;cart=cart.filter(i=>byId(i.id));const n=cart.reduce((s,i)=>s+i.q,0),cc=$("#cc");cc.textContent=n;cc.hidden=!n;if(!cart.length){$("#cartBody").innerHTML=`<p class="empty" style="padding:50px 0">${T("emptyCart")}</p>`;$("#cartFoot").innerHTML="";return}const gov=ls.get("alora_gov",""),row=govRow(gov),th=row?num(row.free||row.Free_Above):0,t=cartTotal(),bar=th?`<div class="ship">${t<th?T("shipLeft",money(th-t)):T("shipOk")}<div class="track"><i style="width:${Math.min(100,t/th*100)}%"></i></div></div>`:"";$("#cartBody").innerHTML=bar+cart.map((i,idx)=>{const p=byId(i.id),mImg=i.colorImg||(p.colorMap&&i.color&&p.colorMap[normColor(i.color)])||p.imgs[0]||PH;return`<div class="ci">${img(mImg,160,'alt=""')}<div class="t"><b>${esc(p.name)}</b>${i.size?` <small>(${esc(i.size)})</small>`:""}${i.color?` <small>• ${esc(i.color)}</small>`:""}${isOut(p)?` <small style="color:#a6574a;font-weight:700">${T("soldOut")}</small>`:""}<div>${money(eff(p))}</div><div class="qty"><button data-q="${idx}:-1">−</button><span>${i.q}</span><button data-q="${idx}:1">+</button></div><button class="rm" data-rm="${idx}">${T("rm")}</button></div></div>`}).join("");const s=ls.get("alora_cust",{}),sc=shipFor(row,t),da=DISC?Math.round(t*DISC.percent/100):0,grand=(sc===null?t:t+sc)-da,aShip=activeShip(),govSel=aShip.length?`<select class="in" id="gov"><option value="">${T("govPick")}</option>${aShip.map(x=>{const gName=gOf(x);return`<option value="${esc(gName)}" ${gName===gov?"selected":""}>${esc(gName)}</option>`}).join("")}</select>`:"",daysVal=row?(row.days||row.Delivery_Days||3):3,shipLine=aShip.length?`<div class="ship">${row?`${sc===0?T("shipFree"):T("shipCost",money(sc))} · ${T("delivery",esc(daysVal))}`:T("govAsk")}</div>${row&&num(row.free||row.Free_Above)?`<div class="ship">${T("freeNote",num(row.free||row.Free_Above))}</div>`:""}`:"";
 
@@ -582,90 +610,90 @@ ${pc.card?box("cardInfo",`<div>${en?"You will be redirected to the secure paymen
 $("#cartFoot").innerHTML=`<div class="tot"><span>${T("total")}</span><span>${money(t)}</span></div>${govSel}${shipLine}${da?`<div class="tot" style="color:#5f564b"><span>${LANG==="en"?"Discount":"خصم"} ${DISC.percent}% (${esc(DISC.code)})</span><span>−${money(da)}</span></div>`:""}<div class="tot"><span>${T("grand")}</span><span>${money(grand)}</span></div><div class="cpn"><input class="in" id="cpIn" type="text" placeholder="${LANG==="en"?"Discount code":"كود الخصم"}" autocomplete="off" autocapitalize="characters" value="${DISC?esc(DISC.code):""}" ${DISC?"readonly":""}><button type="button" id="cpBtn">${DISC?(LANG==="en"?"Remove":"إزالة"):(LANG==="en"?"Apply":"تطبيق")}</button></div><p class="cpm" id="cpMsg"></p><input class="in" id="cn" placeholder="${T("name")}" value="${esc(s.n)}"><input class="in" id="cp" placeholder="${T("phone")}" type="tel" value="${esc(s.p)}"><input class="in" id="ca" placeholder="${T("addr")}" value="${esc(s.a)}">${paySel}<p class="err" id="err"></p><button class="big dark" id="send">${T("send")}</button>`}
 
 async function sendOrder() {
- const n = $("#cn").value.trim(), p = $("#cp").value.trim(), a = $("#ca").value.trim(), e = $("#err"), gov = ls.get("alora_gov", "");
- if (n.length < 4) return e.textContent = T("eName");
- const pd = p.replace(/\D/g, "").replace(/^20/, "0");
- if (!/^01[0125]\d{8}$/.test(pd)) return e.textContent = T("ePhone");
- if (a.length < 10) return e.textContent = T("eAddr");
- if (activeShip().length && !gov) return e.textContent = T("eGov");
- if (cart.some(i => { const x = byId(i.id); return x && isOut(x); })) return e.textContent = T("soldInCart");
+  const n = $("#cn").value.trim(), p = $("#cp").value.trim(), a = $("#ca").value.trim(), e = $("#err"), gov = ls.get("alora_gov", "");
+  if (n.length < 4) return e.textContent = T("eName");
+  const pd = p.replace(/\D/g, "").replace(/^20/, "0");
+  if (!/^01[0125]\d{8}$/.test(pd)) return e.textContent = T("ePhone");
+  if (a.length < 10) return e.textContent = T("eAddr");
+  if (activeShip().length && !gov) return e.textContent = T("eGov");
+  if (cart.some(i => { const x = byId(i.id); return x && isOut(x); })) return e.textContent = T("soldInCart");
 
- const payVal = $("#payMethod") ? $("#payMethod").value : "cod";
- const payMethodText = payVal === "instapay" ? "InstaPay" : payVal === "wallet" ? "Vodafone Cash" : payVal === "card" ? "Card" : "Cash on Delivery";
+  const payVal = $("#payMethod") ? $("#payMethod").value : "cod";
+  const payMethodText = payVal === "instapay" ? "InstaPay" : payVal === "wallet" ? "Vodafone Cash" : payVal === "card" ? "Card" : "Cash on Delivery";
 
- const t = cartTotal(), row = govRow(gov), sc = shipFor(row, t), da = DISC ? Math.round(t * DISC.percent / 100) : 0, grand = (sc === null ? t : t + sc) - da;
- ls.set("alora_cust", { n, p, a });
+  const t = cartTotal(), row = govRow(gov), sc = shipFor(row, t), da = DISC ? Math.round(t * DISC.percent / 100) : 0, grand = (sc === null ? t : t + sc) - da;
+  ls.set("alora_cust", { n, p, a });
 
- const orderPayload = {
- customerName: n,
- customerPhone: pd,
- customerGov: gov,
- customerAddress: a,
- paymentMethod: payMethodText,
- paymentCode: payVal,
- orderDate: new Date().toISOString(),
- lang: LANG,
- itemsCount: cart.reduce((s, i) => s + i.q, 0),
- totalItems: t,
- subtotal: t,
- shippingCost: sc === null ? 0 : sc,
- grandTotal: grand,
- discountCode: DISC ? DISC.code : "",
- discountPercent: DISC ? DISC.percent : 0,
- discountAmount: da,
- items: cart.filter(i => byId(i.id)).map(i => {
- const x = byId(i.id);
- return { id: x.id, code: x.code || "", name: x.name + (i.color ? " (" + i.color + ")" : ""), color: i.color || "-", size: i.size || "-", qty: i.q, price: eff(x), itemTotal: eff(x) * i.q };
- })
- }; const last = ls.get("alora_last_order", null);
- if (last && last.t && Date.now() - last.t < 48 * 3600 * 1000 && !confirm("لديكِ طلب قيد التنفيذ بالفعل، هل تودين تأكيد طلب جديد؟")) return;
+  const orderPayload = {
+    customerName: n,
+    customerPhone: pd,
+    customerGov: gov,
+    customerAddress: a,
+    paymentMethod: payMethodText,
+    paymentCode: payVal,
+    orderDate: new Date().toISOString(),
+    lang: LANG,
+    itemsCount: cart.reduce((s, i) => s + i.q, 0),
+    totalItems: t,
+    subtotal: t,
+    shippingCost: sc === null ? 0 : sc,
+    grandTotal: grand,
+    discountCode: DISC ? DISC.code : "",
+    discountPercent: DISC ? DISC.percent : 0,
+    discountAmount: da,
+    items: cart.filter(i => byId(i.id)).map(i => {
+      const x = byId(i.id);
+      return { id: x.id, code: x.code || "", name: x.name + (i.color ? " (" + i.color + ")" : ""), color: i.color || "-", size: i.size || "-", qty: i.q, price: eff(x), itemTotal: eff(x) * i.q };
+    })
+  }; const last = ls.get("alora_last_order", null);
+  if (last && last.t && Date.now() - last.t < 48 * 3600 * 1000 && !confirm("لديكِ طلب قيد التنفيذ بالفعل، هل تودين تأكيد طلب جديد؟")) return;
 
- const btn = $("#send");
- btn.disabled = true;
- btn.textContent = "جاري إرسال الطلب...";
- e.textContent = "";
+  const btn = $("#send");
+  btn.disabled = true;
+  btn.textContent = "جاري إرسال الطلب...";
+  e.textContent = "";
 
- const ctrl = new AbortController();
- const to = setTimeout(() => ctrl.abort(), 20000);
- try {
- const res = await fetch(N8N_POST_URL, {
- method: "POST",
- headers: { "Content-Type": "application/json" },
- body: JSON.stringify(orderPayload),
- signal: ctrl.signal
- });
- const bodyTxt = await res.text().catch(() => "");
+  const ctrl = new AbortController();
+  const to = setTimeout(() => ctrl.abort(), 20000);
+  try {
+    const res = await fetch(N8N_POST_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(orderPayload),
+      signal: ctrl.signal
+    });
+    const bodyTxt = await res.text().catch(() => "");
 
- if (!res.ok) {
- const err = new Error("HTTP " + res.status);
- err.status = res.status; err.body = bodyTxt;
- throw err;
- }
+    if (!res.ok) {
+      const err = new Error("HTTP " + res.status);
+      err.status = res.status; err.body = bodyTxt;
+      throw err;
+    }
 
- track("Purchase", { value: grand, ids: cart.map(i => i.id), contact: pd, discount: DISC ? DISC.code : "" });
- if (DISC) { anUseCode(DISC.code, pd); DISC = null; ls.set("alora_disc", null); }
- cart = []; saveCart(); renderCart(); closeAll();
- ls.set("alora_last_order", { t: Date.now(), p: pd });
- showOrderOk(pd);
+    track("Purchase", { value: grand, ids: cart.map(i => i.id), contact: pd, discount: DISC ? DISC.code : "" });
+    if (DISC) { anUseCode(DISC.code, pd); DISC = null; ls.set("alora_disc", null); }
+    cart = []; saveCart(); renderCart(); closeAll();
+    ls.set("alora_last_order", { t: Date.now(), p: pd });
+    showOrderOk(pd);
 
- } catch (error) {
- console.error("Order submit failed:", error, error && error.status, error && error.body);
- const code = error && error.status ? error.status : (error && error.name === "AbortError" ? "timeout" : "network");
- const wa = waNum();
- const lines = orderPayload.items.map(x => `• ${x.name}${x.size && x.size !== "-" ? " (" + x.size + ")" : ""} × ${x.qty}`).join("\n");
- const msg = `طلب جديد ✨\nالاسم: ${n}\nالهاتف: ${pd}\nالمحافظة: ${gov}\nالعنوان: ${a}\nالدفع: ${payMethodText}\n${lines}\nالإجمالي: ${grand} ج.م`;
- e.innerHTML = `حدث خطأ (${code})، حاولي مرة أخرى.` + (wa ? ` <a href="https://wa.me/${wa}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener" style="color:#2f6b4a;font-weight:700;text-decoration:underline">أو ابعتي الطلب على واتساب</a>` : "");
- } finally {
- clearTimeout(to);
- btn.disabled = false;
- btn.innerHTML = T("send");
- }
+  } catch (error) {
+    console.error("Order submit failed:", error, error && error.status, error && error.body);
+    const code = error && error.status ? error.status : (error && error.name === "AbortError" ? "timeout" : "network");
+    const wa = waNum();
+    const lines = orderPayload.items.map(x => `• ${x.name}${x.size && x.size !== "-" ? " (" + x.size + ")" : ""} × ${x.qty}`).join("\n");
+    const msg = `طلب جديد ✨\nالاسم: ${n}\nالهاتف: ${pd}\nالمحافظة: ${gov}\nالعنوان: ${a}\nالدفع: ${payMethodText}\n${lines}\nالإجمالي: ${grand} ج.م`;
+    e.innerHTML = `حدث خطأ (${code})، حاولي مرة أخرى.` + (wa ? ` <a href="https://wa.me/${wa}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener" style="color:#2f6b4a;font-weight:700;text-decoration:underline">أو ابعتي الطلب على واتساب</a>` : "");
+  } finally {
+    clearTimeout(to);
+    btn.disabled = false;
+    btn.innerHTML = T("send");
+  }
 }
 
 function askOne(id){const p=byId(id);if(!p||isOut(p))return;track("Lead",p);const ar=LANG!=="en",code=p.code||p.id;
- const L=ar?["أهلاً ✨","بخصوص القطعة دي 🤍: "+p.name,"الكود: "+code,"السعر: "+eff(p)+" "+T("cur")]:["Hello ✨","I'm interested in: "+p.name,"Code: "+code,"Price: "+eff(p)+" "+T("cur")];
- if(curSize)L.push((ar?"المقاس: ":"Size: ")+curSize);if(curColor)L.push((ar?"اللون: ":"Color: ")+curColor);L.push((ar?"الرابط: ":"Link: ")+shareUrl(p));
- const url=`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(L.join("\n"))}`;if(!window.open(url,"_blank"))location.href=url}
+  const L=ar?["أهلاً ✨","بخصوص القطعة دي 🤍: "+p.name,"الكود: "+code,"السعر: "+eff(p)+" "+T("cur")]:["Hello ✨","I'm interested in: "+p.name,"Code: "+code,"Price: "+eff(p)+" "+T("cur")];
+  if(curSize)L.push((ar?"المقاس: ":"Size: ")+curSize);if(curColor)L.push((ar?"اللون: ":"Color: ")+curColor);L.push((ar?"الرابط: ":"Link: ")+shareUrl(p));
+  const url=`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(L.join("\n"))}`;if(!window.open(url,"_blank"))location.href=url}
 
 let SCROLLY=0;
 function lock(on){$("#ov").classList.toggle("on",on);const b=document.body;if(on&&b.style.position!=="fixed"){SCROLLY=window.scrollY;b.style.cssText+=`;position:fixed;top:-${SCROLLY}px;left:0;right:0;width:100%`}else if(!on&&b.style.position==="fixed"){b.style.position=b.style.top=b.style.left=b.style.right=b.style.width="";window.scrollTo(0,SCROLLY)}}
@@ -674,20 +702,20 @@ function closeAll(){const had=$("#modal").classList.contains("on");closeUI();if(
 function openCart(){closeAll();$("#cart").classList.add("on");lock(true);if(cart.length&&window.dpTrigger)dpTrigger("cart");if(cart.length)track("Checkout",{value:cartTotal(),n:cart.reduce((s,i)=>s+i.q,0),ids:cart.map(i=>i.id)})}
 
 function openProduct(id,opt){
- opt=opt||{};const p=byId(id);if(!p)return;const wasOpen=$("#modal").classList.contains("on");curId=id;curSize="";curColor=(colorsOf(p).length===1)?colorsOf(p)[0]:"";track("ViewContent",p);
- const ims=(p.imgs&&p.imgs.length)?p.imgs:[PH];
- const w=wish.includes(id),out=isOut(p);lbList=ims;
- const sizeInfo=p.sizes.length&&!needSize(p)?`<div class="sku">${LANG==="en"?"Size":"المقاس"}: ${esc(p.sizes.join(" / "))}</div>`:"";const sizes=needSize(p)?`<div><div class="szt">${T("size")}</div><div class="sizes" id="sizes" role="radiogroup">${p.sizes.map(s=>`<button class="chip" role="radio" aria-checked="false" data-size="${esc(s)}">${esc(s)}</button>`).join("")}</div><div class="szerr" id="szErr" role="alert"></div></div>`:""; const cl=colorsOf(p);const colorsH=cl.length>1?`<div><div class="szt">${LANG==="en"?"Color":"اللون"}</div><div class="sw" id="colors" role="radiogroup">${cl.map(c=>`<button type="button" role="radio" aria-checked="false" data-color="${esc(c)}"><i style="background:${swatch(c)||"#d9d4c9"}"></i>${esc(c)}</button>`).join("")}</div><div class="szerr" id="clErr" role="alert"></div></div>`:(cl.length===1?`<div class="sku">${LANG==="en"?"Color":"اللون"}: ${esc(cl[0])}</div>`:"");
- $("#mIn").innerHTML=`<div class="pm"><div><div class="gal" id="gal">${ims.map((u,i)=>img(u,900,`alt="${esc(altOf(p))}" data-lb="${i}"`)).join("")}</div>
- ${ims.length>1?`<div class="th" id="th">${ims.map((u,i)=>`<button class="${i?"":"on"}" data-th="${i}" aria-label="${i+1}">${img(u,120,'alt=""')}</button>`).join("")}</div>`:""}</div>
- <div class="pi"><span style="font-size:12px;color:var(--mut)">${esc(p.cat)}</span><h2>${esc(p.name)}</h2>${starsHTML(p)}${p.code?`<div class="sku">${LANG==="en"?"Code":"كود المنتج"}: ${esc(p.code)}</div>`:""}${priceHTML(p)}${out?`<div class="soldbar">${T("soldOut")}</div>`:""}<p>${esc(p.desc)}</p>${sizeInfo}${sizes}${colorsH}
- <button class="big dark" data-addm="${esc(id)}" ${p.stock==='out_of_stock'?"disabled":""}>${p.stock==='out_of_stock'?T("out"):T("add")}</button>
- ${p.stock==='out_of_stock'?"":`<button class="big wab" data-wa="${esc(id)}">${I.wa}${T("orderWa")}</button>`}
- <button class="big" style="border:1px solid var(--ink)" data-heartm="${esc(id)}">${w?I.heartF:I.heart}${w?T("inWish"):T("addWish")}</button>
- <button class="big" style="border:1px solid var(--line)" data-share="${esc(id)}">${I.share}${T("share")}</button>${reviewsBlock(p)}${recsBlock(p)}</div></div>`;
- $("#modal").classList.add("on");lock(true);$(".mbox").scrollTop=0;
- if(!opt.noHist){const st={product:id},u=urlFor(p);if(opt.deep||wasOpen)history.replaceState(st,"",u);else{history.pushState(st,"",u);HIST_PUSHED=true}}
- const g=$("#gal");if(g)g.onscroll=()=>{const i=Math.round(Math.abs(g.scrollLeft)/(g.clientWidth||1));document.querySelectorAll("#th button").forEach((b,k)=>b.classList.toggle("on",k===i))}
+  opt=opt||{};const p=byId(id);if(!p)return;const wasOpen=$("#modal").classList.contains("on");curId=id;curSize="";curColor=(colorsOf(p).length===1)?colorsOf(p)[0]:"";track("ViewContent",p);
+  const ims=(p.imgs&&p.imgs.length)?p.imgs:[PH];
+  const w=wish.includes(id),out=isOut(p);lbList=ims;
+  const sizeInfo=p.sizes.length&&!needSize(p)?`<div class="sku">${LANG==="en"?"Size":"المقاس"}: ${esc(p.sizes.join(" / "))}</div>`:"";const sizes=needSize(p)?`<div><div class="szt">${T("size")}</div><div class="sizes" id="sizes" role="radiogroup">${p.sizes.map(s=>`<button class="chip" role="radio" aria-checked="false" data-size="${esc(s)}">${esc(s)}</button>`).join("")}</div><div class="szerr" id="szErr" role="alert"></div></div>`:""; const cl=colorsOf(p);const colorsH=cl.length>1?`<div><div class="szt">${LANG==="en"?"Color":"اللون"}</div><div class="sw" id="colors" role="radiogroup">${cl.map(c=>`<button type="button" role="radio" aria-checked="false" data-color="${esc(c)}"><i style="background:${swatch(c)||"#d9d4c9"}"></i>${esc(c)}</button>`).join("")}</div><div class="szerr" id="clErr" role="alert"></div></div>`:(cl.length===1?`<div class="sku">${LANG==="en"?"Color":"اللون"}: ${esc(cl[0])}</div>`:"");
+  $("#mIn").innerHTML=`<div class="pm"><div><div class="gal" id="gal">${ims.map((u,i)=>img(u,900,`alt="${esc(altOf(p))}" data-lb="${i}"`)).join("")}</div>
+  ${ims.length>1?`<div class="th" id="th">${ims.map((u,i)=>`<button class="${i?"":"on"}" data-th="${i}" aria-label="${i+1}">${img(u,120,'alt=""')}</button>`).join("")}</div>`:""}</div>
+  <div class="pi"><span style="font-size:12px;color:var(--mut)">${esc(p.cat)}</span><h2>${esc(p.name)}</h2>${starsHTML(p)}${p.code?`<div class="sku">${LANG==="en"?"Code":"كود المنتج"}: ${esc(p.code)}</div>`:""}${priceHTML(p)}${out?`<div class="soldbar">${T("soldOut")}</div>`:""}<p>${esc(p.desc)}</p>${sizeInfo}${sizes}${colorsH}
+  <button class="big dark" data-addm="${esc(id)}" ${p.stock==='out_of_stock'?"disabled":""}>${p.stock==='out_of_stock'?T("out"):T("add")}</button>
+  ${p.stock==='out_of_stock'?"":`<button class="big wab" data-wa="${esc(id)}">${I.wa}${T("orderWa")}</button>`}
+  <button class="big" style="border:1px solid var(--ink)" data-heartm="${esc(id)}">${w?I.heartF:I.heart}${w?T("inWish"):T("addWish")}</button>
+  <button class="big" style="border:1px solid var(--line)" data-share="${esc(id)}">${I.share}${T("share")}</button>${reviewsBlock(p)}${recsBlock(p)}</div></div>`;
+  $("#modal").classList.add("on");lock(true);$(".mbox").scrollTop=0;
+  if(!opt.noHist){const st={product:id},u=urlFor(p);if(opt.deep||wasOpen)history.replaceState(st,"",u);else{history.pushState(st,"",u);HIST_PUSHED=true}}
+  const g=$("#gal");if(g)g.onscroll=()=>{const i=Math.round(Math.abs(g.scrollLeft)/(g.clientWidth||1));document.querySelectorAll("#th button").forEach((b,k)=>b.classList.toggle("on",k===i))}
 }
 
 function pickSize(btn){curSize=btn.dataset.size;document.querySelectorAll("#sizes .chip").forEach(c=>{const on=c===btn;c.classList.toggle("on",on);c.setAttribute("aria-checked",on)});$("#szErr").textContent=""}
@@ -699,18 +727,18 @@ let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on
 window.addEventListener('scroll', ()=>{const h=$('#mainHeader');if(h){window.scrollY>40?h.classList.add('scrolled'):h.classList.remove('scrolled')}});
 document.addEventListener("contextmenu",e=>{if(e.target.tagName==="IMG"&&!e.target.closest("#instapayInfo"))e.preventDefault()});
 document.addEventListener("click",e=>{
- const t=e.target.closest("[data-add-direct],[data-heart],[data-heartm],[data-view],[data-coll],[data-cat],[data-q],[data-rm],[data-close],[data-wa],[data-copy],[data-share],[data-review],[data-lb],[data-size],[data-color],[data-addm],[data-th],#send,#lbN,#lbP,#lbX,#lb");
- if(!t)return;const d=t.dataset;
- if(t.id==="send")return sendOrder();if(t.id==="lbN")return openLB((lbIdx+1)%lbList.length);if(t.id==="lbP")return openLB((lbIdx-1+lbList.length)%lbList.length);if(t.id==="lbX"||t.id==="lb")return $("#lb").classList.remove("on");
- if(d.addDirect!==undefined){e.stopPropagation();handleAddToCartDirect(d.addDirect)}
- else if(d.heart!==undefined||d.heartm!==undefined){e.stopPropagation();toggleWish(d.heart??d.heartm)}
- else if(d.addm!==undefined)addFromModal(d.addm);else if(d.size!==undefined)pickSize(t);else if(d.color!==undefined)pickColor(t);
- else if(d.th!==undefined){const g=$("#gal");g.scrollTo({left:(LANG==="en"?1:-1)*g.clientWidth*(+d.th),behavior:"smooth"})}
- else if(d.view!==undefined)openProduct(d.view);else if(d.coll!==undefined){collRe=COLS.find(x=>x.k===d.coll).re;cat=ALL;wishOnly=false;renderChips();renderGrid();$("#shop").scrollIntoView({behavior:"smooth"})}
- else if(d.cat!==undefined){cat=d.cat;collRe=null;wishOnly=false;renderChips();renderGrid()}
- else if(d.q!==undefined){const[ix,dl]=d.q.split(":"),it=cart[+ix];if(it){it.q+=+dl;if(it.q<1)cart=cart.filter(i=>i!==it);saveCart();renderCart()}}
- else if(d.rm!==undefined){cart=cart.filter((_,ix)=>ix!==+d.rm);saveCart();renderCart()}
- else if(d.share!==undefined)shareProduct(d.share);else if(d.review!==undefined)openReview(d.review);else if(d.copy!==undefined)copyTxt(d.copy,t);else if(d.wa!==undefined)askOne(d.wa);else if(d.lb!==undefined)openLB(+d.lb);else if(d.close!==undefined)closeAll()});
+  const t=e.target.closest("[data-add-direct],[data-heart],[data-heartm],[data-view],[data-coll],[data-cat],[data-q],[data-rm],[data-close],[data-wa],[data-copy],[data-share],[data-review],[data-lb],[data-size],[data-color],[data-addm],[data-th],#send,#lbN,#lbP,#lbX,#lb");
+  if(!t)return;const d=t.dataset;
+  if(t.id==="send")return sendOrder();if(t.id==="lbN")return openLB((lbIdx+1)%lbList.length);if(t.id==="lbP")return openLB((lbIdx-1+lbList.length)%lbList.length);if(t.id==="lbX"||t.id==="lb")return $("#lb").classList.remove("on");
+  if(d.addDirect!==undefined){e.stopPropagation();handleAddToCartDirect(d.addDirect)}
+  else if(d.heart!==undefined||d.heartm!==undefined){e.stopPropagation();toggleWish(d.heart??d.heartm)}
+  else if(d.addm!==undefined)addFromModal(d.addm);else if(d.size!==undefined)pickSize(t);else if(d.color!==undefined)pickColor(t);
+  else if(d.th!==undefined){const g=$("#gal");g.scrollTo({left:(LANG==="en"?1:-1)*g.clientWidth*(+d.th),behavior:"smooth"})}
+  else if(d.view!==undefined)openProduct(d.view);else if(d.coll!==undefined){collRe=COLS.find(x=>x.k===d.coll).re;cat=ALL;wishOnly=false;renderChips();renderGrid();$("#shop").scrollIntoView({behavior:"smooth"})}
+  else if(d.cat!==undefined){cat=d.cat;collRe=null;wishOnly=false;renderChips();renderGrid()}
+  else if(d.q!==undefined){const[ix,dl]=d.q.split(":"),it=cart[+ix];if(it){it.q+=+dl;if(it.q<1)cart=cart.filter(i=>i!==it);saveCart();renderCart()}}
+  else if(d.rm!==undefined){cart=cart.filter((_,ix)=>ix!==+d.rm);saveCart();renderCart()}
+  else if(d.share!==undefined)shareProduct(d.share);else if(d.review!==undefined)openReview(d.review);else if(d.copy!==undefined)copyTxt(d.copy,t);else if(d.wa!==undefined)askOne(d.wa);else if(d.lb!==undefined)openLB(+d.lb);else if(d.close!==undefined)closeAll()});
 
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("#lb").classList.contains("on")?$("#lb").classList.remove("on"):closeAll()}if($("#lb").classList.contains("on")){if(e.key==="ArrowLeft")$("#lbN").click();if(e.key==="ArrowRight")$("#lbP").click()}});
 $("#ov").onclick=closeAll;$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeAll()});$("#cartBtn").onclick=openCart;
@@ -718,15 +746,15 @@ $("#wishBtn").onclick=()=>{wishOnly=!wishOnly;renderChips();renderGrid();$("#sho
 $("#langBtn").onclick=()=>{LANG=LANG==="en"?"ar":"en";ls.set("alora_lang",LANG);closeAll();renderAll()};
 $("#q").addEventListener("input",e=>{term=e.target.value;renderGrid()});
 document.addEventListener("change",e=>{
- if(e.target.id==="payMethod"){
- PAY = e.target.value; [["instapay","#instapayInfo"],["wallet","#walletInfo"],["card","#cardInfo"]].forEach(([k,id])=>{const el=$(id);if(el)el.style.display=PAY===k?"block":"none"});
- }
- if(e.target.id==="gov"){
- const n=$("#cn"),p=$("#cp"),a=$("#ca");
- ls.set("alora_cust",{n:n?n.value:"",p:p?p.value:"",a:a?a.value:""});
- ls.set("alora_gov",e.target.value);
- renderCart();
- }
+  if(e.target.id==="payMethod"){
+    PAY = e.target.value; [["instapay","#instapayInfo"],["wallet","#walletInfo"],["card","#cardInfo"]].forEach(([k,id])=>{const el=$(id);if(el)el.style.display=PAY===k?"block":"none"});
+  }
+  if(e.target.id==="gov"){
+    const n=$("#cn"),p=$("#cp"),a=$("#ca");
+    ls.set("alora_cust",{n:n?n.value:"",p:p?p.value:"",a:a?a.value:""});
+    ls.set("alora_gov",e.target.value);
+    renderCart();
+  }
 });
 
 document.addEventListener("DOMContentLoaded", ()=>{ if(matchMedia("(min-width:760px)").matches){const a=document.getElementById("accInfo"); if(a) a.open=true;} loadStoreDataFromN8N(); });
@@ -740,47 +768,47 @@ function openTrack(ph){document.getElementById("okM").classList.remove("on");doc
 function closeTrack(){document.getElementById("trkM").classList.remove("on");document.getElementById("okM").classList.remove("on")}
 function showOrderOk(ph){lastPhone=ph||"";document.getElementById("okM").classList.add("on")}
 async function submitTrack(){
- const r=document.getElementById("trkR"),b=document.getElementById("trkGo");
- const pd=document.getElementById("trkP").value.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g,"").replace(/^20/,"0");
- r.className="tmsg";
- if(!/^01[0125]\d{8}$/.test(pd)){r.className="tmsg er";r.textContent="اكتبي رقم موبايل صحيح من 11 رقم.";return}
- b.disabled=true;r.textContent="جاري البحث...";
- const ctrl=new AbortController(),to=setTimeout(()=>ctrl.abort(),20000);
- try{
- const res=await fetch(TRACK_URL+"?phone="+encodeURIComponent(pd),{method:"GET",signal:ctrl.signal});
- let data=null;try{data=await res.json()}catch(_){}
- const st=String((data&&data.status)||"").toLowerCase();
- if(res.status===404||st==="not_found"){r.className="tmsg er";r.textContent="عذراً، لم نتمكن من العثور على طلب مسجل بهذا الرقم."}
- else if(res.ok&&!["error","failed","fail"].includes(st)){r.className="tmsg ok";r.textContent="جاري التحقق، ستصلك حالة طلبك في رسالة عبر الواتساب خلال ثوانٍ ✨"}
- else{console.error("Track failed",res.status,data);r.className="tmsg er";r.textContent="حدث خطأ، حاولي مرة أخرى بعد قليل."}
- }catch(err){console.error("Track error",err);r.className="tmsg er";r.textContent="حدث خطأ في الاتصال، حاولي مرة أخرى."}
- finally{clearTimeout(to);b.disabled=false}
+  const r=document.getElementById("trkR"),b=document.getElementById("trkGo");
+  const pd=document.getElementById("trkP").value.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g,"").replace(/^20/,"0");
+  r.className="tmsg";
+  if(!/^01[0125]\d{8}$/.test(pd)){r.className="tmsg er";r.textContent="اكتبي رقم موبايل صحيح من 11 رقم.";return}
+  b.disabled=true;r.textContent="جاري البحث...";
+  const ctrl=new AbortController(),to=setTimeout(()=>ctrl.abort(),20000);
+  try{
+    const res=await fetch(TRACK_URL+"?phone="+encodeURIComponent(pd),{method:"GET",signal:ctrl.signal});
+    let data=null;try{data=await res.json()}catch(_){}
+    const st=String((data&&data.status)||"").toLowerCase();
+    if(res.status===404||st==="not_found"){r.className="tmsg er";r.textContent="عذراً، لم نتمكن من العثور على طلب مسجل بهذا الرقم."}
+    else if(res.ok&&!["error","failed","fail"].includes(st)){r.className="tmsg ok";r.textContent="جاري التحقق، ستصلك حالة طلبك في رسالة عبر الواتساب خلال ثوانٍ ✨"}
+    else{console.error("Track failed",res.status,data);r.className="tmsg er";r.textContent="حدث خطأ، حاولي مرة أخرى بعد قليل."}
+  }catch(err){console.error("Track error",err);r.className="tmsg er";r.textContent="حدث خطأ في الاتصال، حاولي مرة أخرى."}
+  finally{clearTimeout(to);b.disabled=false}
 }
 document.addEventListener("click",e=>{
- if(e.target.closest("[data-track]")){e.preventDefault();openTrack();return}
- if(e.target.closest("[data-tclose]")||e.target.classList.contains("tm")){closeTrack();return}
- if(e.target.closest("#okTrk")){openTrack(lastPhone);return}
- if(e.target.closest("#trkGo"))submitTrack();
+  if(e.target.closest("[data-track]")){e.preventDefault();openTrack();return}
+  if(e.target.closest("[data-tclose]")||e.target.classList.contains("tm")){closeTrack();return}
+  if(e.target.closest("#okTrk")){openTrack(lastPhone);return}
+  if(e.target.closest("#trkGo"))submitTrack();
 });
 document.addEventListener("focusout",e=>{
- const rules={cn:v=>v.trim().length>=4?"":T("eName"),cp:v=>/^01[0125]\d{8}$/.test(v.replace(/\D/g,"").replace(/^20/,"0"))?"":T("ePhone"),ca:v=>v.trim().length>=10?"":T("eAddr")};
- const t=e.target,r=rules[t.id];if(!r)return;
- if(!t.value.trim()){t.classList.remove("bad");return}
- const msg=r(t.value),er=document.getElementById("err");t.classList.toggle("bad",!!msg);if(er)er.textContent=msg;
+  const rules={cn:v=>v.trim().length>=4?"":T("eName"),cp:v=>/^01[0125]\d{8}$/.test(v.replace(/\D/g,"").replace(/^20/,"0"))?"":T("ePhone"),ca:v=>v.trim().length>=10?"":T("eAddr")};
+  const t=e.target,r=rules[t.id];if(!r)return;
+  if(!t.value.trim()){t.classList.remove("bad");return}
+  const msg=r(t.value),er=document.getElementById("err");t.classList.toggle("bad",!!msg);if(er)er.textContent=msg;
 });
 document.addEventListener("input",e=>{
- if(["cn","cp","ca"].includes(e.target.id)){e.target.classList.remove("bad");const er=document.getElementById("err");if(er&&er.textContent)er.textContent=""}
+  if(["cn","cp","ca"].includes(e.target.id)){e.target.classList.remove("bad");const er=document.getElementById("err");if(er&&er.textContent)er.textContent=""}
 });
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeTrack();if(e.key==="Enter"&&e.target.id==="trkP")submitTrack()});
 </script>
 <div class="tm" id="dpM" role="dialog" aria-modal="true"><div class="tbox">
- <button type="button" class="s" data-dclose aria-label="إغلاق" style="align-self:flex-end;font-size:20px;line-height:1">×</button>
- <div style="font-size:38px;line-height:1">🎁</div><h3>خصم 10% على طلبك الأول</h3>
- <p>اكتبي رقم الواتساب وهنبعتلك كود الخصم، صالح لمدة 3 أيام.</p>
- <input id="dpP" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX" autocomplete="tel">
- <div class="tmsg" id="dpR" role="status"></div>
- <button type="button" class="p" id="dpGo">أرسلي لي الكود</button>
- <button type="button" class="s" data-dclose>لاحقاً</button>
+  <button type="button" class="s" data-dclose aria-label="إغلاق" style="align-self:flex-end;font-size:20px;line-height:1">×</button>
+  <div style="font-size:38px;line-height:1">🎁</div><h3>خصم 10% على طلبك الأول</h3>
+  <p>اكتبي رقم الواتساب وهنبعتلك كود الخصم، صالح لمدة 3 أيام.</p>
+  <input id="dpP" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX" autocomplete="tel">
+  <div class="tmsg" id="dpR" role="status"></div>
+  <button type="button" class="p" id="dpGo">أرسلي لي الكود</button>
+  <button type="button" class="s" data-dclose>لاحقاً</button>
 </div></div>
 <script>
 /* ================= التحليلات (n8n ← Meta CAPI + Google Sheets) وكود الخصم ================= */
@@ -794,19 +822,19 @@ let AN_PHONE = ls.get("alora_phone", "");
 const anPost = (url, obj) => fetch(url, { method: "POST", keepalive: true, headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "payload=" + encodeURIComponent(JSON.stringify(obj)) });
 function anCart() { const names = cart.map(i => { const p = byId(i.id); return p ? p.name + (i.color ? " - " + i.color : "") : ""; }).filter(Boolean); return { product_name: names.join(" | "), cart_total: cartTotal(), num_items: cart.reduce((s, i) => s + i.q, 0), content_ids: cart.map(i => i.id) }; }
 function anSend(name, x = {}) {
- try {
- Object.keys(x).forEach(k => (x[k] === "" || x[k] === undefined) && delete x[k]);
- const fb = new URLSearchParams(location.search).get("fbclid");
- const c = (["InitiateCheckout", "Purchase"].includes(name) && cart.length) ? anCart() : {};
- anPost(AN_URL, { event_name: name, event_id: "e" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8), timestamp: new Date().toISOString(), page_url: location.href, referrer: document.referrer, traffic_source: anSrc, device_type: anDev, session_id: anSid, user_agent: navigator.userAgent, fbp: anCookie("_fbp"), fbc: anCookie("_fbc") || (fb ? "fb.1." + Date.now() + "." + fb : ""), user_contact: AN_PHONE, currency: "EGP", ...c, ...x }).catch(() => {});
- } catch (e) {}
+  try {
+    Object.keys(x).forEach(k => (x[k] === "" || x[k] === undefined) && delete x[k]);
+    const fb = new URLSearchParams(location.search).get("fbclid");
+    const c = (["InitiateCheckout", "Purchase"].includes(name) && cart.length) ? anCart() : {};
+    anPost(AN_URL, { event_name: name, event_id: "e" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8), timestamp: new Date().toISOString(), page_url: location.href, referrer: document.referrer, traffic_source: anSrc, device_type: anDev, session_id: anSid, user_agent: navigator.userAgent, fbp: anCookie("_fbp"), fbc: anCookie("_fbc") || (fb ? "fb.1." + Date.now() + "." + fb : ""), user_contact: AN_PHONE, currency: "EGP", ...c, ...x }).catch(() => {});
+  } catch (e) {}
 }
 function anLove(id) { const p = byId(id); if (!p) return; const eid = "e" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); try { window.fbq && fbq("trackCustom", "Wishlist_Love", { content_ids: [id], content_name: p.name }, { eventID: eid }); } catch (e) {} anSend("Wishlist_Love", { event_id: eid, product_name: p.name, product_id: id, content_ids: [id], value: eff(p) }); }
 function anPhone(pd) {
- AN_PHONE = pd; ls.set("alora_phone", pd);
- if (!cart.length) return;
- const key = "alora_ac_" + pd; if (Date.now() - ls.get(key, 0) < 864e5) return; ls.set(key, Date.now());
- anSend("InitiateCheckout", { user_contact: pd, abandon_capture: true, capi_skip: true });
+  AN_PHONE = pd; ls.set("alora_phone", pd);
+  if (!cart.length) return;
+  const key = "alora_ac_" + pd; if (Date.now() - ls.get(key, 0) < 864e5) return; ls.set(key, Date.now());
+  anSend("InitiateCheckout", { user_contact: pd, abandon_capture: true, capi_skip: true });
 }
 function anUseCode(code, phone) { try { anPost(AN_BASE + "/discount-use", { code, phone }).catch(() => {}); } catch (e) {} }
 document.addEventListener("focusout", e => { if (e.target.id === "cp") { const pd = e.target.value.replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g, "").replace(/^20/, "0"); if (/^01[0125]\d{8}$/.test(pd)) anPhone(pd); } });
@@ -814,19 +842,19 @@ anSend("PageView", { event_id: window.__pvid });
 
 /* ---------- كود الخصم داخل السلة ---------- */
 document.addEventListener("click", async e => {
- const b = e.target.closest("#cpBtn"); if (!b) return;
- const msg = document.getElementById("cpMsg"), inp = document.getElementById("cpIn");
- const keep = () => { const g = id => (document.getElementById(id) || {}).value || ""; ls.set("alora_cust", { n: g("cn"), p: g("cp"), a: g("ca") }); };
- if (DISC) { DISC = null; ls.set("alora_disc", null); keep(); renderCart(); return; }
- const code = inp.value.trim().toUpperCase();
- if (!code) { msg.className = "cpm er"; msg.textContent = "اكتبي كود الخصم أولاً"; return; }
- b.disabled = true; msg.className = "cpm"; msg.textContent = "جاري التحقق...";
- try {
- const j = await (await fetch(AN_BASE + "/discount-check?code=" + encodeURIComponent(code))).json();
- if (j && j.valid) { DISC = { code: j.code || code, percent: Number(j.percent) || 10 }; ls.set("alora_disc", DISC); keep(); renderCart(); toast("تم تطبيق الخصم 🤍"); return; }
- msg.className = "cpm er"; msg.textContent = { used: "الكود ده اتستخدم قبل كده", expired: "انتهت صلاحية الكود" }[j && j.reason] || "الكود غير صحيح";
- } catch (err) { console.error("Discount check failed", err); msg.className = "cpm er"; msg.textContent = "تعذّر التحقق الآن، حاولي مرة أخرى."; }
- b.disabled = false;
+  const b = e.target.closest("#cpBtn"); if (!b) return;
+  const msg = document.getElementById("cpMsg"), inp = document.getElementById("cpIn");
+  const keep = () => { const g = id => (document.getElementById(id) || {}).value || ""; ls.set("alora_cust", { n: g("cn"), p: g("cp"), a: g("ca") }); };
+  if (DISC) { DISC = null; ls.set("alora_disc", null); keep(); renderCart(); return; }
+  const code = inp.value.trim().toUpperCase();
+  if (!code) { msg.className = "cpm er"; msg.textContent = "اكتبي كود الخصم أولاً"; return; }
+  b.disabled = true; msg.className = "cpm"; msg.textContent = "جاري التحقق...";
+  try {
+    const j = await (await fetch(AN_BASE + "/discount-check?code=" + encodeURIComponent(code))).json();
+    if (j && j.valid) { DISC = { code: j.code || code, percent: Number(j.percent) || 10 }; ls.set("alora_disc", DISC); keep(); renderCart(); toast("تم تطبيق الخصم 🤍"); return; }
+    msg.className = "cpm er"; msg.textContent = { used: "الكود ده اتستخدم قبل كده", expired: "انتهت صلاحية الكود" }[j && j.reason] || "الكود غير صحيح";
+  } catch (err) { console.error("Discount check failed", err); msg.className = "cpm er"; msg.textContent = "تعذّر التحقق الآن، حاولي مرة أخرى."; }
+  b.disabled = false;
 });
 if (DISC) fetch(AN_BASE + "/discount-check?code=" + encodeURIComponent(DISC.code)).then(r => r.json()).then(j => { if (!(j && j.valid)) { DISC = null; ls.set("alora_disc", null); renderCart(); } }).catch(() => {});
 
@@ -834,27 +862,27 @@ if (DISC) fetch(AN_BASE + "/discount-check?code=" + encodeURIComponent(DISC.code
 const dpEl = () => document.getElementById("dpM");
 function dpCanShow() { return !DISC && !ls.get("alora_last_order", null) && Date.now() - ls.get("alora_dp", 0) > 7 * 864e5; }
 function dpTry(reason) {
- if (!dpCanShow() || document.querySelector(".tm.on")) return;
- if (reason === "exit" && document.getElementById("ov").classList.contains("on")) return;
- ls.set("alora_dp", Date.now()); dpEl().classList.add("on");
+  if (!dpCanShow() || document.querySelector(".tm.on")) return;
+  if (reason === "exit" && document.getElementById("ov").classList.contains("on")) return;
+  ls.set("alora_dp", Date.now()); dpEl().classList.add("on");
 }
 window.dpTrigger = reason => setTimeout(() => dpTry(reason), reason === "add" ? 900 : 500);
 const dpT0 = Date.now();
 if (matchMedia("(hover:hover)").matches) document.addEventListener("mouseout", e => { if (!e.relatedTarget && e.clientY <= 0 && Date.now() - dpT0 > 10000) dpTry("exit"); });
 document.addEventListener("click", async e => {
- if (e.target.closest("[data-dclose]") || e.target === dpEl()) { dpEl().classList.remove("on"); return; }
- if (!e.target.closest("#dpGo")) return;
- const r = document.getElementById("dpR"), b = document.getElementById("dpGo");
- const pd = document.getElementById("dpP").value.replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g, "").replace(/^20/, "0");
- if (!/^01[0125]\d{8}$/.test(pd)) { r.className = "tmsg er"; r.textContent = "اكتبي رقم موبايل صحيح من 11 رقم."; return; }
- b.disabled = true; r.className = "tmsg"; r.textContent = "جاري الإرسال...";
- try {
- const j = await (await fetch(AN_BASE + "/discount-request", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "payload=" + encodeURIComponent(JSON.stringify({ phone: pd, session_id: anSid })) })).json();
- if (j.status === "sent") { r.className = "tmsg ok"; r.textContent = "تم إرسال كود الخصم على الواتساب 🤍 صالح 3 أيام."; AN_PHONE = pd; ls.set("alora_phone", pd); const c = ls.get("alora_cust", {}); if (!c.p) { c.p = pd; ls.set("alora_cust", c); } }
- else if (j.status === "already_used") { r.className = "tmsg er"; r.textContent = "استخدمتِ خصم الطلب الأول قبل كده 🤍"; }
- else { r.className = "tmsg er"; r.textContent = "اكتبي رقم موبايل صحيح."; }
- } catch (err) { console.error("Discount request failed", err); r.className = "tmsg er"; r.textContent = "حدث خطأ، حاولي مرة أخرى بعد قليل."; }
- b.disabled = false;
+  if (e.target.closest("[data-dclose]") || e.target === dpEl()) { dpEl().classList.remove("on"); return; }
+  if (!e.target.closest("#dpGo")) return;
+  const r = document.getElementById("dpR"), b = document.getElementById("dpGo");
+  const pd = document.getElementById("dpP").value.replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g, "").replace(/^20/, "0");
+  if (!/^01[0125]\d{8}$/.test(pd)) { r.className = "tmsg er"; r.textContent = "اكتبي رقم موبايل صحيح من 11 رقم."; return; }
+  b.disabled = true; r.className = "tmsg"; r.textContent = "جاري الإرسال...";
+  try {
+    const j = await (await fetch(AN_BASE + "/discount-request", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "payload=" + encodeURIComponent(JSON.stringify({ phone: pd, session_id: anSid })) })).json();
+    if (j.status === "sent") { r.className = "tmsg ok"; r.textContent = "تم إرسال كود الخصم على الواتساب 🤍 صالح 3 أيام."; AN_PHONE = pd; ls.set("alora_phone", pd); const c = ls.get("alora_cust", {}); if (!c.p) { c.p = pd; ls.set("alora_cust", c); } }
+    else if (j.status === "already_used") { r.className = "tmsg er"; r.textContent = "استخدمتِ خصم الطلب الأول قبل كده 🤍"; }
+    else { r.className = "tmsg er"; r.textContent = "اكتبي رقم موبايل صحيح."; }
+  } catch (err) { console.error("Discount request failed", err); r.className = "tmsg er"; r.textContent = "حدث خطأ، حاولي مرة أخرى بعد قليل."; }
+  b.disabled = false;
 });
 </script>
 <script>
@@ -863,48 +891,48 @@ const SCHEMA_BASE = "https://bwalora.com/";
 const SCHEMA_BRAND = "Black & White Alora";
 const prodUrl = p => SCHEMA_BASE + "?product=" + encodeURIComponent(p.code || p.id);
 function schemaProduct(p) {
- const imgs = (p.imgs || []).filter(u => u && u !== PH).slice(0, 6).map(u => optImg(u, 1200));
- if (!imgs.length) return null;
- const o = {
- "@type": "Product", name: p.name, description: String(p.desc || p.name).replace(/\s+/g, " ").trim(),
- sku: String(p.code || p.id), mpn: String(p.code || p.id), image: imgs, color: (p.colors && p.colors.length) ? p.colors.join(" / ") : undefined, category: p.cat || undefined,
- brand: { "@type": "Brand", name: SCHEMA_BRAND },
- offers: { "@type": "Offer", url: prodUrl(p), priceCurrency: "EGP", price: Number(eff(p)).toFixed(2),
- availability: "https://schema.org/" + (isOut(p) ? "OutOfStock" : "InStock"),
- itemCondition: "https://schema.org/NewCondition", seller: { "@type": "Organization", name: SCHEMA_BRAND } },
- };
- const rs = reviewsFor(p);
- if (rs.length) {
- o.aggregateRating = { "@type": "AggregateRating", ratingValue: ratingOf(p).avg.toFixed(1), reviewCount: rs.length, bestRating: "5", worstRating: "1" };
- o.review = rs.slice(-5).map(r => ({ "@type": "Review", author: { "@type": "Person", name: r.name || "Customer" }, reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: "5", worstRating: "1" }, reviewBody: r.body || undefined }));
- }
- return o;
+  const imgs = (p.imgs || []).filter(u => u && u !== PH).slice(0, 6).map(u => optImg(u, 1200));
+  if (!imgs.length) return null;
+  const o = {
+    "@type": "Product", name: p.name, description: String(p.desc || p.name).replace(/\s+/g, " ").trim(),
+    sku: String(p.code || p.id), mpn: String(p.code || p.id), image: imgs, color: (p.colors && p.colors.length) ? p.colors.join(" / ") : undefined, category: p.cat || undefined,
+    brand: { "@type": "Brand", name: SCHEMA_BRAND },
+    offers: { "@type": "Offer", url: prodUrl(p), priceCurrency: "EGP", price: Number(eff(p)).toFixed(2),
+      availability: "https://schema.org/" + (isOut(p) ? "OutOfStock" : "InStock"),
+      itemCondition: "https://schema.org/NewCondition", seller: { "@type": "Organization", name: SCHEMA_BRAND } },
+  };
+  const rs = reviewsFor(p);
+  if (rs.length) {
+    o.aggregateRating = { "@type": "AggregateRating", ratingValue: ratingOf(p).avg.toFixed(1), reviewCount: rs.length, bestRating: "5", worstRating: "1" };
+    o.review = rs.slice(-5).map(r => ({ "@type": "Review", author: { "@type": "Person", name: r.name || "Customer" }, reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: "5", worstRating: "1" }, reviewBody: r.body || undefined }));
+  }
+  return o;
 }
 function anSchema() {
- if (!P.length) return;
- const qs = new URLSearchParams(location.search), q = qs.get("product") || qs.get("p");
- const cur = q ? P.find(x => String(x.code).toLowerCase() === q.toLowerCase() || String(x.id) === q) : null;
- let data;
- if (cur && schemaProduct(cur)) data = { "@context": "https://schema.org", ...schemaProduct(cur) };
- else data = { "@context": "https://schema.org", "@type": "ItemList", itemListElement: P.map(schemaProduct).filter(Boolean).map((it, i) => ({ "@type": "ListItem", position: i + 1, url: it.offers.url, item: it })) };
- let el = document.getElementById("ldProducts");
- if (!el) { el = document.createElement("script"); el.type = "application/ld+json"; el.id = "ldProducts"; document.head.appendChild(el); }
- el.textContent = JSON.stringify(data);
+  if (!P.length) return;
+  const qs = new URLSearchParams(location.search), q = qs.get("product") || qs.get("p");
+  const cur = q ? P.find(x => String(x.code).toLowerCase() === q.toLowerCase() || String(x.id) === q) : null;
+  let data;
+  if (cur && schemaProduct(cur)) data = { "@context": "https://schema.org", ...schemaProduct(cur) };
+  else data = { "@context": "https://schema.org", "@type": "ItemList", itemListElement: P.map(schemaProduct).filter(Boolean).map((it, i) => ({ "@type": "ListItem", position: i + 1, url: it.offers.url, item: it })) };
+  let el = document.getElementById("ldProducts");
+  if (!el) { el = document.createElement("script"); el.type = "application/ld+json"; el.id = "ldProducts"; document.head.appendChild(el); }
+  el.textContent = JSON.stringify(data);
 }
 </script>
 <div class="tm" id="rvM" role="dialog" aria-modal="true"><div class="tbox">
- <button type="button" class="s" data-rvclose aria-label="close" style="align-self:flex-end;font-size:22px;line-height:1">×</button>
- <h3 id="rvT"></h3><p id="rvPn" style="font-weight:700;color:var(--ink)"></p>
- <div class="rvst" id="rvSt" role="radiogroup"><button type="button" data-star="1">★</button><button type="button" data-star="2">★</button><button type="button" data-star="3">★</button><button type="button" data-star="4">★</button><button type="button" data-star="5">★</button></div>
- <input id="rvN" maxlength="60" autocomplete="name" style="direction:inherit">
- <input id="rvP" type="tel" inputmode="numeric" maxlength="15" autocomplete="tel">
- <textarea id="rvB" maxlength="600" rows="3"></textarea>
- <label class="rvup" for="rvFile" id="rvUpLbl"></label>
- <input id="rvFile" type="file" accept="image/*" style="display:none">
- <div class="rvprev" id="rvPrev" hidden><img id="rvPrevImg" alt=""><button type="button" class="s" id="rvRmImg"></button></div>
- <input id="rvH" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
- <div class="tmsg" id="rvR" role="status"></div>
- <button type="button" class="p" id="rvGo"></button><button type="button" class="s" data-rvclose id="rvX"></button>
+  <button type="button" class="s" data-rvclose aria-label="close" style="align-self:flex-end;font-size:22px;line-height:1">×</button>
+  <h3 id="rvT"></h3><p id="rvPn" style="font-weight:700;color:var(--ink)"></p>
+  <div class="rvst" id="rvSt" role="radiogroup"><button type="button" data-star="1">★</button><button type="button" data-star="2">★</button><button type="button" data-star="3">★</button><button type="button" data-star="4">★</button><button type="button" data-star="5">★</button></div>
+  <input id="rvN" maxlength="60" autocomplete="name" style="direction:inherit">
+  <input id="rvP" type="tel" inputmode="numeric" maxlength="15" autocomplete="tel">
+  <textarea id="rvB" maxlength="600" rows="3"></textarea>
+  <label class="rvup" for="rvFile" id="rvUpLbl"></label>
+  <input id="rvFile" type="file" accept="image/*" style="display:none">
+  <div class="rvprev" id="rvPrev" hidden><img id="rvPrevImg" alt=""><button type="button" class="s" id="rvRmImg"></button></div>
+  <input id="rvH" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+  <div class="tmsg" id="rvR" role="status"></div>
+  <button type="button" class="p" id="rvGo"></button><button type="button" class="s" data-rvclose id="rvX"></button>
 </div></div>
 <script>
 /* ============ الرابط المباشر (History API) + المشاركة + التقييمات الموثقة بالأوردر والصورة ============ */
@@ -916,91 +944,91 @@ const codeOf = p => String(p.code || p.id);
 const shareUrl = p => SITE + "?product=" + encodeURIComponent(codeOf(p)) + (LANG === "en" ? "&lang=en" : "");
 const urlFor = p => location.pathname + "?product=" + encodeURIComponent(codeOf(p)) + (LANG === "en" ? "&lang=en" : "");
 function urlHome() {
- const q = new URLSearchParams(location.search);
- if (!(q.has("product") || q.has("p") || q.has("review"))) return;
- if (HIST_PUSHED) { HIST_PUSHED = false; history.back(); } else history.replaceState(null, "", location.pathname);
+  const q = new URLSearchParams(location.search);
+  if (!(q.has("product") || q.has("p") || q.has("review"))) return;
+  if (HIST_PUSHED) { HIST_PUSHED = false; history.back(); } else history.replaceState(null, "", location.pathname);
 }
 window.addEventListener("popstate", e => {
- const st = e.state;
- if (st && st.product && byId(st.product)) { HIST_PUSHED = true; openProduct(st.product, { noHist: true }); }
- else { HIST_PUSHED = false; closeUI(); }
+  const st = e.state;
+  if (st && st.product && byId(st.product)) { HIST_PUSHED = true; openProduct(st.product, { noHist: true }); }
+  else { HIST_PUSHED = false; closeUI(); }
 });
 function deepLink() {
- if (DEEP_DONE || !P.length) return;
- const q = new URLSearchParams(location.search), c = q.get("product") || q.get("p"), r = q.get("review");
- const find = v => P.find(x => String(x.code || "").toLowerCase() === String(v).toLowerCase() || String(x.id) === String(v));
- if (c) { const x = find(c); if (x) { DEEP_DONE = true; setTimeout(() => openProduct(x.id, { deep: true }), 0); } }
- else if (r) { const x = find(r); if (x) { DEEP_DONE = true; setTimeout(() => openReview(x.id), 0); } }
+  if (DEEP_DONE || !P.length) return;
+  const q = new URLSearchParams(location.search), c = q.get("product") || q.get("p"), r = q.get("review");
+  const find = v => P.find(x => String(x.code || "").toLowerCase() === String(v).toLowerCase() || String(x.id) === String(v));
+  if (c) { const x = find(c); if (x) { DEEP_DONE = true; setTimeout(() => openProduct(x.id, { deep: true }), 0); } }
+  else if (r) { const x = find(r); if (x) { DEEP_DONE = true; setTimeout(() => openReview(x.id), 0); } }
 }
 async function shareProduct(id) {
- const p = byId(id); if (!p) return; const url = shareUrl(p);
- if (navigator.share) { try { await navigator.share({ title: p.name + " | Black & White Alora", text: p.name + " — " + money(eff(p)), url }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
- copyTxt(url, null); toast(T("shareDone"));
+  const p = byId(id); if (!p) return; const url = shareUrl(p);
+  if (navigator.share) { try { await navigator.share({ title: p.name + " | Black & White Alora", text: p.name + " — " + money(eff(p)), url }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+  copyTxt(url, null); toast(T("shareDone"));
 }
 document.addEventListener("scroll", e => { const g = e.target; if (!g || !g.classList || !g.classList.contains("cg")) return; const i = Math.round(Math.abs(g.scrollLeft) / (g.clientWidth || 1)), d = g.parentElement.querySelector(".cdt"); if (d) [...d.children].forEach((x, k) => x.classList.toggle("on", k === i)); }, true);
 
 /* ---------- جلب التقييمات المعتمدة من n8n (GET) ---------- */
 async function loadReviews() {
- try {
- const res = await fetch(N8N_REVIEWS_URL); if (!res.ok) throw new Error("HTTP " + res.status);
- let j = await res.json(); if (Array.isArray(j) && j.length === 1 && j[0] && Array.isArray(j[0].reviews)) j = j[0];
- const rows = Array.isArray(j) ? j : (j && (j.reviews || j.Reviews || j.list || j.data)) || [];
- const next = parseReviews(rows);
- if (JSON.stringify(next) === JSON.stringify(RV)) return;
- RV = next; ls.set("alora_cached_reviews", RV);
- if (P.length) { renderReels(); renderGrid(); try { anSchema(); } catch (e) {} }
- } catch (e) { console.warn("Reviews load failed (cached reviews kept)", e); }
+  try {
+    const res = await fetch(N8N_REVIEWS_URL); if (!res.ok) throw new Error("HTTP " + res.status);
+    let j = await res.json(); if (Array.isArray(j) && j.length === 1 && j[0] && Array.isArray(j[0].reviews)) j = j[0];
+    const rows = Array.isArray(j) ? j : (j && (j.reviews || j.Reviews || j.list || j.data)) || [];
+    const next = parseReviews(rows);
+    if (JSON.stringify(next) === JSON.stringify(RV)) return;
+    RV = next; ls.set("alora_cached_reviews", RV);
+    if (P.length) { renderReels(); renderGrid(); try { anSchema(); } catch (e) {} }
+  } catch (e) { console.warn("Reviews load failed (cached reviews kept)", e); }
 }
 document.addEventListener("DOMContentLoaded", loadReviews);
 
 /* ---------- التقييمات ---------- */
 const okStatus = s => !s || /^(approved|yes|true|1|published|نعم|معتمد)$/i.test(s);
 function parseReviews(arr) {
- return (Array.isArray(arr) ? arr : []).map(r => { r = (r && r.json) ? r.json : r || {}; const g = (...k) => { for (const x of k) if (r[x] !== undefined && String(r[x]).trim() !== "") return String(r[x]).trim(); return ""; };
- const app = g("Approved", "approved");
- const st = app ? (/^(true|1|yes|نعم)$/i.test(app) ? "approved" : "pending") : g("status", "Status").toLowerCase();
- return { pid: g("product_id", "Product_ID", "Product_Code", "product_code", "productid", "product"), name: g("author_name", "Author_Name", "Customer_Name", "author", "name"), rating: Math.max(0, Math.min(5, Math.round(num(g("rating_value", "Rating_Value", "Rating", "rating"))))), body: g("review_body", "Review_Body", "Comment", "body", "review"), image: fixImg(g("review_image", "Review_Image", "image", "Image")), status: st }; })
- .filter(r => r.pid && r.rating >= 1 && okStatus(r.status));
+  return (Array.isArray(arr) ? arr : []).map(r => { r = (r && r.json) ? r.json : r || {}; const g = (...k) => { for (const x of k) if (r[x] !== undefined && String(r[x]).trim() !== "") return String(r[x]).trim(); return ""; };
+    const app = g("Approved", "approved");
+    const st = app ? (/^(true|1|yes|نعم)$/i.test(app) ? "approved" : "pending") : g("status", "Status").toLowerCase();
+    return { pid: g("product_id", "Product_ID", "Product_Code", "product_code", "productid", "product"), name: g("author_name", "Author_Name", "Customer_Name", "author", "name"), rating: Math.max(0, Math.min(5, Math.round(num(g("rating_value", "Rating_Value", "Rating", "rating"))))), body: g("review_body", "Review_Body", "Comment", "body", "review"), image: fixImg(g("review_image", "Review_Image", "image", "Image")), status: st }; })
+    .filter(r => r.pid && r.rating >= 1 && okStatus(r.status));
 }
 const reviewsFor = p => RV.filter(r => r.pid.toLowerCase() === codeOf(p).toLowerCase() || r.pid === String(p.id));
 const ratingOf = p => { const rs = reviewsFor(p); return { count: rs.length, avg: rs.length ? rs.reduce((s, r) => s + r.rating, 0) / rs.length : 0 }; };
 const starsHTML = p => { const r = ratingOf(p); return r.count ? `<div class="stars" aria-label="${r.avg.toFixed(1)} / 5"><span class="sbar" style="--w:${(r.avg / 5 * 100).toFixed(0)}%">★★★★★</span><small>${r.avg.toFixed(1)} (${r.count})</small></div>` : ""; };
 function reviewsBlock(p) {
- const rs = reviewsFor(p).slice().reverse().slice(0, 5);
- const list = rs.map(r => `<div class="prv"><div class="prh"><b>${esc(r.name || T("anon"))}</b><span class="sbar" style="--w:${r.rating * 20}%">★★★★★</span></div>${r.body ? `<p>${esc(r.body.slice(0, 400))}</p>` : ""}${r.image ? `<img src="${esc(optImg(r.image, 300))}" alt="" loading="lazy">` : ""}</div>`).join("");
- return `<div class="rvs"><div class="szt">${T("revTitle")}</div>${list || `<p class="rvn">${T("revFirst")}</p>`}<button class="big" style="border:1px solid var(--line)" data-review="${esc(p.id)}">${T("revWrite")}</button></div>`;
+  const rs = reviewsFor(p).slice().reverse().slice(0, 5);
+  const list = rs.map(r => `<div class="prv"><div class="prh"><b>${esc(r.name || T("anon"))}</b><span class="sbar" style="--w:${r.rating * 20}%">★★★★★</span></div>${r.body ? `<p>${esc(r.body.slice(0, 400))}</p>` : ""}${r.image ? `<img src="${esc(optImg(r.image, 300))}" alt="" loading="lazy">` : ""}</div>`).join("");
+  return `<div class="rvs"><div class="szt">${T("revTitle")}</div>${list || `<p class="rvn">${T("revFirst")}</p>`}<button class="big" style="border:1px solid var(--line)" data-review="${esc(p.id)}">${T("revWrite")}</button></div>`;
 }
 
 /* ---------- الاقتراحات الذكية ---------- */
 function recsBlock(p) {
- const pool = P.filter(x => x.id !== p.id && !isOut(x)), score = x => (x.best ? 2 : 0) + (Math.abs(eff(x) - eff(p)) <= eff(p) * .35 ? 1 : 0), by = (a, b) => score(b) - score(a);
- let L = pool.filter(x => x.cat === p.cat).sort(by).slice(0, 6);
- if (L.length < 4) L = L.concat(pool.filter(x => x.cat !== p.cat).sort(by).slice(0, 4 - L.length));
- return L.length ? `<div class="rvs"><div class="szt">${T("recTitle")}</div><div class="rec">${L.map(x => cardHTML(x, "card rc")).join("")}</div></div>` : "";
+  const pool = P.filter(x => x.id !== p.id && !isOut(x)), score = x => (x.best ? 2 : 0) + (Math.abs(eff(x) - eff(p)) <= eff(p) * .35 ? 1 : 0), by = (a, b) => score(b) - score(a);
+  let L = pool.filter(x => x.cat === p.cat).sort(by).slice(0, 6);
+  if (L.length < 4) L = L.concat(pool.filter(x => x.cat !== p.cat).sort(by).slice(0, 4 - L.length));
+  return L.length ? `<div class="rvs"><div class="szt">${T("recTitle")}</div><div class="rec">${L.map(x => cardHTML(x, "card rc")).join("")}</div></div>` : "";
 }
 
 /* ---------- ضغط صورة التقييم قبل الإرسال ---------- */
 function compressReviewImage(file) {
- return new Promise((resolve) => {
-  const reader = new FileReader();
-  reader.onload = ev => {
-   const im = new Image();
-   im.onload = () => {
-    const maxW = 900;
-    const scale = im.width > maxW ? maxW / im.width : 1;
-    const canvas = document.createElement("canvas");
-    canvas.width = Math.round(im.width * scale);
-    canvas.height = Math.round(im.height * scale);
-    const ctx = canvas.getContext("2d");
-    ctx.drawImage(im, 0, 0, canvas.width, canvas.height);
-    resolve(canvas.toDataURL("image/jpeg", 0.8));
-   };
-   im.onerror = () => resolve("");
-   im.src = ev.target.result;
-  };
-  reader.onerror = () => resolve("");
-  reader.readAsDataURL(file);
- });
+  return new Promise((resolve) => {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const im = new Image();
+      im.onload = () => {
+        const maxW = 900;
+        const scale = im.width > maxW ? maxW / im.width : 1;
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(im.width * scale);
+        canvas.height = Math.round(im.height * scale);
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(im, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL("image/jpeg", 0.8));
+      };
+      im.onerror = () => resolve("");
+      im.src = ev.target.result;
+    };
+    reader.onerror = () => resolve("");
+    reader.readAsDataURL(file);
+  });
 }
 
 /* ---------- نموذج كتابة تقييم (?review=CODE) ---------- */
@@ -1008,50 +1036,50 @@ const rvEl = () => document.getElementById("rvM");
 function rvStars(n) { RV_STARS = n; rvEl().querySelectorAll("[data-star]").forEach(b => { const on = +b.dataset.star <= n; b.classList.toggle("on", on); b.setAttribute("aria-checked", on); }); }
 function clearRvImg() { RV_IMG = ""; const f = document.getElementById("rvFile"); if (f) f.value = ""; const pv = document.getElementById("rvPrev"); if (pv) pv.hidden = true; }
 function openReview(id) {
- const p = byId(id); if (!p) return; RV_CUR = id; const m = rvEl(), q = s => m.querySelector(s);
- const cust = ls.get("alora_cust", {});
- q("#rvT").textContent = T("revWrite"); q("#rvPn").textContent = p.name; q("#rvN").placeholder = T("rvNamePh"); q("#rvP").placeholder = T("rvPhonePh"); q("#rvB").placeholder = T("rvBodyPh"); q("#rvUpLbl").textContent = T("rvPhotoBtn"); q("#rvRmImg").textContent = T("rvPhotoRm"); q("#rvGo").textContent = T("rvSend"); q("#rvX").textContent = T("rvClose");
- q("#rvB").value = ""; q("#rvH").value = ""; q("#rvN").value = (cust.n || ""); q("#rvP").value = (cust.p || AN_PHONE || ""); q("#rvR").textContent = ""; q("#rvR").className = "tmsg"; q("#rvGo").disabled = false; clearRvImg(); rvStars(0); m.classList.add("on");
+  const p = byId(id); if (!p) return; RV_CUR = id; const m = rvEl(), q = s => m.querySelector(s);
+  const cust = ls.get("alora_cust", {});
+  q("#rvT").textContent = T("revWrite"); q("#rvPn").textContent = p.name; q("#rvN").placeholder = T("rvNamePh"); q("#rvP").placeholder = T("rvPhonePh"); q("#rvB").placeholder = T("rvBodyPh"); q("#rvUpLbl").textContent = T("rvPhotoBtn"); q("#rvRmImg").textContent = T("rvPhotoRm"); q("#rvGo").textContent = T("rvSend"); q("#rvX").textContent = T("rvClose");
+  q("#rvB").value = ""; q("#rvH").value = ""; q("#rvN").value = (cust.n || ""); q("#rvP").value = (cust.p || AN_PHONE || ""); q("#rvR").textContent = ""; q("#rvR").className = "tmsg"; q("#rvGo").disabled = false; clearRvImg(); rvStars(0); m.classList.add("on");
 }
 document.addEventListener("change", async e => {
- if (e.target.id === "rvFile" && e.target.files && e.target.files[0]) {
-  const dataUrl = await compressReviewImage(e.target.files[0]);
-  if (dataUrl) {
-   RV_IMG = dataUrl;
-   const pv = document.getElementById("rvPrev"), im = document.getElementById("rvPrevImg");
-   if (im && pv) { im.src = dataUrl; pv.hidden = false; }
+  if (e.target.id === "rvFile" && e.target.files && e.target.files[0]) {
+    const dataUrl = await compressReviewImage(e.target.files[0]);
+    if (dataUrl) {
+      RV_IMG = dataUrl;
+      const pv = document.getElementById("rvPrev"), im = document.getElementById("rvPrevImg");
+      if (im && pv) { im.src = dataUrl; pv.hidden = false; }
+    }
   }
- }
 });
 async function sendReview() {
- const p = byId(RV_CUR); if (!p) return; const m = rvEl(), q = s => m.querySelector(s), r = q("#rvR"), name = q("#rvN").value.trim(), body = q("#rvB").value.trim();
- const pd = q("#rvP").value.replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g, "").replace(/^20/, "0");
- const bad = t => { r.className = "tmsg er"; r.textContent = t; };
- if (q("#rvH").value) return;
- if (ls.get("alora_rv_" + codeOf(p), 0)) return bad(T("rvDup"));
- if (RV_STARS < 1) return bad(T("rvStars"));
- if (name.length < 2) return bad(T("rvName"));
- if (!/^01[0125]\d{8}$/.test(pd)) return bad(T("rvPhone"));
- if (body.length < 5) return bad(T("rvBody"));
- const b = q("#rvGo"); b.disabled = true; r.className = "tmsg"; r.textContent = "...";
- try {
- const payloadObj = { product_id: codeOf(p), product_name: p.name, author_name: name, customer_phone: pd, rating_value: String(RV_STARS), review_body: body, review_image_base64: RV_IMG || "", lang: LANG, session_id: anSid };
- const res = await fetch(N8N_REVIEWS_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payloadObj) });
- let j = null; try { j = await res.json(); } catch (_) {}
- const st = String((j && j.status) || "").toLowerCase();
- if (res.status === 403 || st === "not_buyer" || st === "not_found") { bad(T("rvNotBuyer")); b.disabled = false; return; }
- if (st === "already_reviewed" || st === "duplicate") { bad(T("rvDup")); b.disabled = false; return; }
- if (res.ok && !["error", "failed", "invalid"].includes(st)) { ls.set("alora_rv_" + codeOf(p), Date.now()); r.className = "tmsg ok"; r.textContent = T("rvDone"); clearRvImg(); return; }
- bad(T("rvErr"));
- } catch (err) { console.error("Review submit failed", err); bad(T("rvErr")); }
- b.disabled = false;
+  const p = byId(RV_CUR); if (!p) return; const m = rvEl(), q = s => m.querySelector(s), r = q("#rvR"), name = q("#rvN").value.trim(), body = q("#rvB").value.trim();
+  const pd = q("#rvP").value.replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g, "").replace(/^20/, "0");
+  const bad = t => { r.className = "tmsg er"; r.textContent = t; };
+  if (q("#rvH").value) return;
+  if (ls.get("alora_rv_" + codeOf(p), 0)) return bad(T("rvDup"));
+  if (RV_STARS < 1) return bad(T("rvStars"));
+  if (name.length < 2) return bad(T("rvName"));
+  if (!/^01[0125]\d{8}$/.test(pd)) return bad(T("rvPhone"));
+  if (body.length < 5) return bad(T("rvBody"));
+  const b = q("#rvGo"); b.disabled = true; r.className = "tmsg"; r.textContent = "...";
+  try {
+    const payloadObj = { product_id: codeOf(p), product_name: p.name, author_name: name, customer_phone: pd, rating_value: String(RV_STARS), review_body: body, review_image_base64: RV_IMG || "", lang: LANG, session_id: anSid };
+    const res = await fetch(N8N_REVIEWS_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payloadObj) });
+    let j = null; try { j = await res.json(); } catch (_) {}
+    const st = String((j && j.status) || "").toLowerCase();
+    if (res.status === 403 || st === "not_buyer" || st === "not_found") { bad(T("rvNotBuyer")); b.disabled = false; return; }
+    if (st === "already_reviewed" || st === "duplicate") { bad(T("rvDup")); b.disabled = false; return; }
+    if (res.ok && !["error", "failed", "invalid"].includes(st)) { ls.set("alora_rv_" + codeOf(p), Date.now()); r.className = "tmsg ok"; r.textContent = T("rvDone"); clearRvImg(); return; }
+    bad(T("rvErr"));
+  } catch (err) { console.error("Review submit failed", err); bad(T("rvErr")); }
+  b.disabled = false;
 }
 document.addEventListener("click", e => {
- const m = rvEl(); if (!m) return;
- if (e.target.closest("[data-rvclose]") || e.target === m) { m.classList.remove("on"); if (new URLSearchParams(location.search).has("review")) history.replaceState(null, "", location.pathname); return; }
- if (e.target.closest("#rvRmImg")) { clearRvImg(); return; }
- const st = e.target.closest("[data-star]"); if (st) { rvStars(+st.dataset.star); return; }
- if (e.target.closest("#rvGo")) sendReview();
+  const m = rvEl(); if (!m) return;
+  if (e.target.closest("[data-rvclose]") || e.target === m) { m.classList.remove("on"); if (new URLSearchParams(location.search).has("review")) history.replaceState(null, "", location.pathname); return; }
+  if (e.target.closest("#rvRmImg")) { clearRvImg(); return; }
+  const st = e.target.closest("[data-star]"); if (st) { rvStars(+st.dataset.star); return; }
+  if (e.target.closest("#rvGo")) sendReview();
 });
 </script>
 </body>
