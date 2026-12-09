@@ -165,6 +165,11 @@ footer h4{font-size:13.5px;font-weight:700;margin-bottom:9px}
 .copy{margin-top:24px;border-top:1px solid var(--line);padding-top:12px;font-size:11.5px;color:var(--mut);text-align:center}
 .wa{position:fixed;bottom:18px;inset-inline-start:16px;z-index:30;width:54px;height:54px;border-radius:50%;background:#82776A;color:#F1EDE5;display:grid;place-items:center;box-shadow:0 6px 18px rgba(48,46,42,.22)}
 .wa svg{width:24px;height:24px}
+.ny-gift{position:fixed;bottom:22px;inset-inline-end:16px;z-index:30;display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 16px 0 14px;border-radius:23px;background:#302E2A;color:#F1EDE5;border:1px solid rgba(214,199,178,.45);box-shadow:0 8px 22px rgba(48,46,42,.24);font-size:12.5px;font-weight:700;letter-spacing:.01em;transition:transform .25s ease,box-shadow .25s ease}
+html[dir=ltr] .ny-gift{padding:0 14px 0 16px}
+.ny-gift:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(48,46,42,.3)}
+.ny-gift svg{width:20px;height:20px;flex:none;color:#E5D3B3}
+.ny-gift span{white-space:nowrap}
 .ov{position:fixed;inset:0;background:rgba(20,20,18,.4);opacity:0;pointer-events:none;transition:opacity .25s;z-index:50}
 .ov.on{opacity:1;pointer-events:auto}
 .drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(400px,92vw);background:var(--bg);z-index:60;display:flex;flex-direction:column;transition:transform .3s ease;box-shadow:0 0 30px rgba(0,0,0,.08)}
@@ -288,6 +293,7 @@ document.getElementById("reviews").hidden=false})();
 </div></footer>
 
 <a class="wa" id="waFab" target="_blank" rel="noopener" aria-label="WhatsApp" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M3.5 20.5l1.2-4A8.5 8.5 0 1 1 8 19.3z"/><path fill="currentColor" stroke="none" d="M9 9.5c0 2.8 2.7 5.5 5.5 5.5l1-1.4-1.9-.9-.8.8a4.6 4.6 0 0 1-2.2-2.2l.8-.8-.9-1.9-1.5.9Z"/></svg></a>
+<button type="button" class="ny-gift" id="nyGiftBubble" hidden aria-label="New Year Gift"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="9.5" width="17" height="11" rx="2"/><path d="M2.5 9.5h19v-2.5a1.5 1.5 0 0 0-1.5-1.5h-16A1.5 1.5 0 0 0 2.5 7v2.5Z"/><path d="M12 5.5v15"/><path d="M12 5.5c-1.8 0-3.5-1-3.5-2.3 0-1.1 1.1-1.7 2.1-1.2.9.4 1.4 1.7 1.4 3.5Z"/><path d="M12 5.5c1.8 0 3.5-1 3.5-2.3 0-1.1-1.1-1.7-2.1-1.2-.9.4-1.4 1.7-1.4 3.5Z"/></svg><span id="nyGiftTxt"></span></button>
 
 <div class="ov" id="ov"></div>
 <aside class="drawer" id="cart" aria-label="cart">
@@ -331,12 +337,12 @@ const D={
     shipLeft:x=>`أضيفي <b>${x}</b> للحصول على شحن مجاني`,shipOk:"طلبك مؤهل للشحن المجاني",total:"المجموع",rm:"حذف",name:"الاسم",phone:"رقم الهاتف",addr:"العنوان بالتفصيل",send:"تأكيد الطلب",eName:"اكتبي الاسم الكامل.",ePhone:"اكتبي رقم موبايل صحيح.",eAddr:"اكتبي العنوان بالتفصيل.",eGov:"اختاري المحافظة.",eWa:"رقم الواتساب غير متاح.",
     mNew:"طلب جديد",mName:"الاسم",mPhone:"الهاتف",mGov:"المحافظة",mAddr:"العنوان",mItems:"المنتجات",mTotal:"المجموع",mShip:"الشحن",mFree:"مجاني",mTbd:"يُحدد لاحقاً",mDelivery:"التوصيل",mGrand:"الإجمالي",mSize:"مقاس",
     govPick:"اختاري المحافظة",govAsk:"اختاري المحافظة عشان نحسب الشحن",shipCost:x=>`الشحن: ${x}`,shipFree:"الشحن مجاني",delivery:x=>`التوصيل خلال ${x} أيام`,grand:"الإجمالي",freeNote:x=>`شحن مجاني للطلبات فوق ${x} ج.م`,
-    needSize:"من فضلك اختاري المقاس",size:"المقاس",about:"🤍 خلّينا نتعرّف",pShip:"سياسة الشحن",pPriv:"سياسة الخصوصية",pRet:"سياسة الاسترجاع",rights:"جميع الحقوق محفوظة",navShop:"المنتجات",cur:"ج.م",soldOut:"نفدت الكمية",soldInCart:"بعض المنتجات في السلة نفدت كميتها، احذفيها وكمّلي طلبك.",share:"مشاركة المنتج",shareDone:"تم نسخ رابط المنتج",revTitle:"آراء العميلات",revWrite:"اكتبي تقييمك",revFirst:"كوني أول من تقيّم هذه القطعة 🤍",recTitle:"قد يعجبك أيضاً",anon:"عميلة",rvStars:"اختاري عدد النجوم.",rvName:"اكتبي اسمك.",rvPhone:"اكتبي رقم الهاتف المسجل في طلبك السابق (11 رقم).",rvNotBuyer:"التقييم متاح فقط لمن سبق لها الطلب برقم هذا الهاتف 🤍",rvBody:"اكتبي رأيك (5 أحرف على الأقل).",rvDone:"شكراً لرأيك 🤍 هيظهر بعد المراجعة.",rvDup:"سبق وقيّمتِ هذه القطعة 🤍",rvErr:"حدث خطأ، حاولي مرة أخرى.",rvSend:"إرسال التقييم",rvNamePh:"الاسم",rvPhonePh:"رقم الهاتف المسجل في الطلب (01XXXXXXXXX)",rvBodyPh:"اكتبي رأيك في القطعة...",rvPhotoBtn:"📷 أضيفي صورة للقطعة (اختياري)",rvPhotoRm:"حذف الصورة",rvClose:"إغلاق"},
+    needSize:"من فضلك اختاري المقاس",size:"المقاس",about:"🤍 خلّينا نتعرّف",firstGift:"🎁 احصلي على خصم 10% لطلبك الأول",nyBubble:"خصم 10% · أول طلب",nyAnn:"✨ احتفلي ببداية العام الجديد مع ألورا · خصم 10% على طلبك الأول",pShip:"سياسة الشحن",pPriv:"سياسة الخصوصية",pRet:"سياسة الاسترجاع",rights:"جميع الحقوق محفوظة",navShop:"المنتجات",cur:"ج.م",soldOut:"نفدت الكمية",soldInCart:"بعض المنتجات في السلة نفدت كميتها، احذفيها وكمّلي طلبك.",share:"مشاركة المنتج",shareDone:"تم نسخ رابط المنتج",revTitle:"آراء العميلات",revWrite:"اكتبي تقييمك",revFirst:"كوني أول من تقيّم هذه القطعة 🤍",recTitle:"قد يعجبك أيضاً",anon:"عميلة",rvStars:"اختاري عدد النجوم.",rvName:"اكتبي اسمك.",rvPhone:"اكتبي رقم الهاتف المسجل في طلبك السابق (11 رقم).",rvNotBuyer:"التقييم متاح فقط لمن سبق لها الطلب برقم هذا الهاتف 🤍",rvBody:"اكتبي رأيك (5 أحرف على الأقل).",rvDone:"شكراً لرأيك 🤍 هيظهر بعد المراجعة.",rvDup:"سبق وقيّمتِ هذه القطعة 🤍",rvErr:"حدث خطأ، حاولي مرة أخرى.",rvSend:"إرسال التقييم",rvNamePh:"الاسم",rvPhonePh:"رقم الهاتف المسجل في الطلب (01XXXXXXXXX)",rvBodyPh:"اكتبي رأيك في القطعة...",rvPhotoBtn:"📷 أضيفي صورة للقطعة (اختياري)",rvPhotoRm:"حذف الصورة",rvClose:"إغلاق"},
   en:{heroH:"Your unique taste..",heroP:"A modern European collection for every outing.",shopNow:"Shop now",best:"Best sellers",swipe:"Swipe for more",cols:"Collections",info:"Important information",contact:"Contact us",cart:"Shopping cart",search:"Search...",all:"All",add:"Add to cart",out:"Out of stock",emptyWish:"Your wishlist is empty.",emptyCat:"No matching products.",emptyCart:"Your cart is empty.",addWish:"Add to wishlist",inWish:"In wishlist",orderWa:"Ask on WhatsApp",toastAdd:"Added to cart",toastRm:"Removed from wishlist",toastWish:"Added to wishlist",
     shipLeft:x=>`Add <b>${x}</b> for free shipping`,shipOk:"Qualifies for free shipping",total:"Total",rm:"Remove",name:"Name",phone:"Phone",addr:"Address",send:"Confirm Order",eName:"Enter full name.",ePhone:"Invalid phone.",eAddr:"Enter full address.",eGov:"Choose governorate.",eWa:"WhatsApp unavailable.",
     mNew:"New order",mName:"Name",mPhone:"Phone",mGov:"Governorate",mAddr:"Address",mItems:"Items",mTotal:"Total",mShip:"Shipping",mFree:"Free",mTbd:"TBD",mDelivery:"Delivery",mGrand:"Grand Total",mSize:"Size",
     govPick:"Choose governorate",govAsk:"Choose governorate for shipping",shipCost:x=>`Shipping: ${x}`,shipFree:"Free shipping",delivery:x=>`Delivery in ${x} days`,grand:"Grand Total",freeNote:x=>`Free shipping above ${x} EGP`,
-    needSize:"Please choose a size",size:"Size",about:"🤍 Get to know us",pShip:"Shipping policy",pPriv:"Privacy policy",pRet:"Returns policy",rights:"All rights reserved",navShop:"Shop",cur:"EGP",soldOut:"Sold Out",soldInCart:"Some items in your cart are sold out. Remove them to continue.",share:"Share product",shareDone:"Product link copied",revTitle:"Customer reviews",revWrite:"Write a review",revFirst:"Be the first to review this piece 🤍",recTitle:"You may also like",anon:"Customer",rvStars:"Please choose a star rating.",rvName:"Enter your name.",rvPhone:"Enter the phone number used in your previous order.",rvNotBuyer:"Reviews are only available for verified customers who ordered with this phone number 🤍",rvBody:"Write your review (at least 5 characters).",rvDone:"Thank you 🤍 your review will appear after approval.",rvDup:"You already reviewed this piece 🤍",rvErr:"Something went wrong, please try again.",rvSend:"Submit review",rvNamePh:"Name",rvPhonePh:"Order phone number (01XXXXXXXXX)",rvBodyPh:"Write your review...",rvPhotoBtn:"📷 Add a photo of your item (optional)",rvPhotoRm:"Remove photo",rvClose:"Close"}
+    needSize:"Please choose a size",size:"Size",about:"🤍 Get to know us",firstGift:"🎁 Get 10% off your first order",nyBubble:"10% Off · First Order",nyAnn:"✨ Celebrate the New Year with Alora · 10% off your first order",pShip:"Shipping policy",pPriv:"Privacy policy",pRet:"Returns policy",rights:"All rights reserved",navShop:"Shop",cur:"EGP",soldOut:"Sold Out",soldInCart:"Some items in your cart are sold out. Remove them to continue.",share:"Share product",shareDone:"Product link copied",revTitle:"Customer reviews",revWrite:"Write a review",revFirst:"Be the first to review this piece 🤍",recTitle:"You may also like",anon:"Customer",rvStars:"Please choose a star rating.",rvName:"Enter your name.",rvPhone:"Enter the phone number used in your previous order.",rvNotBuyer:"Reviews are only available for verified customers who ordered with this phone number 🤍",rvBody:"Write your review (at least 5 characters).",rvDone:"Thank you 🤍 your review will appear after approval.",rvDup:"You already reviewed this piece 🤍",rvErr:"Something went wrong, please try again.",rvSend:"Submit review",rvNamePh:"Name",rvPhonePh:"Order phone number (01XXXXXXXXX)",rvBodyPh:"Write your review...",rvPhotoBtn:"📷 Add a photo of your item (optional)",rvPhotoRm:"Remove photo",rvClose:"Close"}
 };
 
 const $=s=>document.querySelector(s);
@@ -387,31 +393,42 @@ function buildDynamicColorMap(colors, allImgs) {
   return map;
 }
 
-function mergeColorVariants(products) {
-  const out = [];
-  const byKey = new Map();
+/* ===== ربط المنتجات الشقيقة (نفس الاسم والسعر والقسم) مع إبقاء كل لون في بطاقته وصفحته الفردية ===== */
+function linkColorVariants(products) {
+  const groups = new Map();
   for (const p of products) {
+    p.variants = [];
+    const primaryColor = p.colors[0] || "";
+    if (!p.name || !primaryColor) continue;
     const key = norm(p.name) + "::" + p.price + "::" + norm(p.cat);
-    const canMerge = p.name && p.colors.length === 1 && p.imgs[0] && p.imgs[0] !== PH;
-    if (canMerge && byKey.has(key)) {
-      const base = byKey.get(key);
-      const cName = p.colors[0];
-      const cNorm = normColor(cName);
-      if (!base.colors.some(x => normColor(x) === cNorm)) {
-        base.colors.push(cName);
-        const variantMain = p.imgs[0];
-        if (!base.imgs.includes(variantMain)) base.imgs.push(variantMain);
-        p.imgs.slice(1).forEach(u => { if (u && u !== PH && !base.imgs.includes(u)) base.imgs.push(u); });
-        base.colorMap[cNorm] = variantMain;
-        if (p.stock === "in_stock") base.stock = "in_stock";
-        if (p.best) base.best = true;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(p);
+  }
+  for (const list of groups.values()) {
+    if (list.length > 1) {
+      const seen = new Set();
+      const uniqueVariants = [];
+      for (const item of list) {
+        const cNorm = normColor(item.colors[0]);
+        if (cNorm && !seen.has(cNorm)) {
+          seen.add(cNorm);
+          uniqueVariants.push({
+            id: item.id,
+            code: item.code,
+            color: item.colors[0],
+            img: item.imgs[0] || PH,
+            stock: item.stock
+          });
+        }
       }
-    } else {
-      out.push(p);
-      if (canMerge && !byKey.has(key)) byKey.set(key, p);
+      if (uniqueVariants.length > 1) {
+        for (const item of list) {
+          item.variants = uniqueVariants;
+        }
+      }
     }
   }
-  return out;
+  return products;
 }
 
 async function loadStoreDataFromN8N() {
@@ -447,6 +464,7 @@ async function loadStoreDataFromN8N() {
         desc: item.Description || item.desc || "",
         imgs: allImgs,
         colorMap: colorMap,
+        variants: [],
         sizes: item.Size ? String(item.Size).split(',').map(s => s.trim()).filter(Boolean) : [],
         colors: colors,
         stock: stockOf(item),
@@ -454,7 +472,7 @@ async function loadStoreDataFromN8N() {
         featured: String(item.Featured || item.featured || "").toLowerCase() === "true"
       };
     });
-    P = mergeColorVariants(mappedProds);
+    P = linkColorVariants(mappedProds);
     let rawSettings = data.settings || data.Settings || data.config || {};
     if (typeof rawSettings === "string") { try { rawSettings = JSON.parse(rawSettings); } catch (_) { rawSettings = {}; } }
     const setRows = Array.isArray(rawSettings) ? rawSettings : [rawSettings];
@@ -512,22 +530,29 @@ const localNum=()=>{const n=waNum();return n.startsWith("20")?"0"+n.slice(2):n};
 let PAY="cod";
 let DISC=ls.get("alora_disc",null);
 
+/* ===== الألوان + التبديل الفوري بين صفحات أكواد الألوان الفردية ===== */
 let curColor="";
-const colorsOf=p=>p.colors||[];
-const needColor=p=>colorsOf(p).length>1;
+const hasLinkedVariants=p=>Array.isArray(p.variants)&&p.variants.length>1;
+const colorsOf=p=>hasLinkedVariants(p)?p.variants.map(v=>v.color):(p.colors||[]);
+const needColor=p=>!hasLinkedVariants(p)&&colorsOf(p).length>1;
 const splitList=v=>String(v||"").split(/[,،;|\n]+/).map(x=>x.trim()).filter(Boolean);
 const COLOR_MAP=[["كحلي","#1c2a4a"],["navy","#1c2a4a"],["سماوي","#7ec8e3"],["تركواز","#2bb3b1"],["زيتي","#6b6b2f"],["برغندي","#6d1f2f"],["برجندي","#6d1f2f"],["نبيتي","#6d1f2f"],["خمري","#6d1f2f"],["burgundy","#6d1f2f"],["اوف وايت","#f5f0e6"],["off white","#f5f0e6"],["off-white","#f5f0e6"],["روز جولد","#d9a08f"],["شامبين","#ecd9b5"],["كريمي","#f3ead7"],["cream","#f3ead7"],["فوشيا","#c2185b"],
   ["اسود","#1f1d1b"],["black","#1f1d1b"],["ابيض","#fbfaf7"],["white","#fbfaf7"],["بيج","#d9c3a0"],["beige","#d9c3a0"],["بني","#6b4a2f"],["brown","#6b4a2f"],["جملي","#b8864b"],["camel","#b8864b"],["احمر","#b3261e"],["red","#b3261e"],["وردي","#e8a9b7"],["pink","#e8a9b7"],["ازرق","#2f5fa7"],["blue","#2f5fa7"],["اخضر","#3f7d4e"],["green","#3f7d4e"],["اصفر","#e9c740"],["yellow","#e9c740"],["برتقالي","#e8832a"],["orange","#e8832a"],["بنفسجي","#6a3d8f"],["purple","#6a3d8f"],["موف","#9b7bb6"],["mauve","#9b7bb6"],["رمادي","#8a8a8a"],["grey","#8a8a8a"],["gray","#8a8a8a"],["ذهبي","#c9a84c"],["جولد","#c9a84c"],["gold","#c9a84c"],["فضي","#c0c0c0"],["سيلفر","#c0c0c0"],["silver","#c0c0c0"]];
 const swatch=c=>{const n=normColor(c);const h=COLOR_MAP.find(([k])=>n.indexOf(k)>-1);return h?h[1]:""};
-const cdots=p=>colorsOf(p).length?`<div class="cdots" aria-label="${LANG==="en"?"Available colors":"الألوان المتاحة"}">${colorsOf(p).map(c=>`<i title="${esc(c)}" style="background:${swatch(c)||"#d9d4c9"}"></i>`).join("")}</div>`:"";
+const cdots=p=>{const cls=colorsOf(p);return cls.length?`<div class="cdots" aria-label="${LANG==="en"?"Available colors":"الألوان المتاحة"}">${cls.map(c=>`<i title="${esc(c)}" style="background:${swatch(c)||"#d9d4c9"}"></i>`).join("")}</div>`:""};
 function pickColor(btn){
+  const targetVid=btn.dataset.vid;
+  if(targetVid && targetVid!==curId && byId(targetVid)){
+    openProduct(targetVid);
+    return;
+  }
   curColor=btn.dataset.color;
   document.querySelectorAll("#colors button").forEach(c=>{const on=c===btn;c.classList.toggle("on",on);c.setAttribute("aria-checked",on)});
   $("#clErr").textContent="";
   const p=byId(curId);
   if(p){
     const cNorm=normColor(curColor);
-    const cIdx=colorsOf(p).findIndex(c=>normColor(c)===cNorm);
+    const cIdx=(p.colors||[]).findIndex(c=>normColor(c)===cNorm);
     const mappedUrl=(p.colorMap&&p.colorMap[cNorm])||(cIdx>-1&&p.imgs&&p.imgs[cIdx])||"";
     if(mappedUrl&&p.imgs){
       const idx=p.imgs.indexOf(mappedUrl);
@@ -556,7 +581,10 @@ function promoText(){
   return arRaw;
 }
 
-function applyLang(){const ar=LANG!=="en";document.documentElement.lang=LANG;document.documentElement.dir=ar?"rtl":"ltr";document.title=ar?"Black & White Alora | شنط وإكسسوارات ترندي":"Black & White Alora | Luxury Bags & Accessories";$("#langBtn").textContent=ar?"EN":"عربي";$("#heroT").textContent=(ar?sv("Hero_Title"):sv("Hero_Title_EN"))||T("heroH");$("#heroS").textContent=(ar?sv("Hero_Subtitle"):sv("Hero_Subtitle_EN"))||T("heroP");$("#brandP").textContent=(ar?sv("Footer_Text"):"")||T("brandP");const set=(id,k)=>$(id).textContent=T(k);set("#heroBtn","shopNow");set("#tBest","best");set("#tSwipe","swipe");set("#tCols","cols");set("#tInfo","info");set("#tContact","contact");set("#tCart","cart");set("#aboutLink","about");set("#lShip","pShip");set("#lPriv","pPriv");set("#lRet","pRet");$("#q").placeholder=T("search");$("#nav").innerHTML=`<a href="#best">${T("best")}</a><a href="#cols">${T("cols")}</a><a href="#shop">${T("navShop")}</a>`;const a=sv("Announcement_Text"),e=$("#ann");if(a){e.textContent=a;e.hidden=false}else e.hidden=true;const sp=$("#shipPromo"),pt=promoText();if(pt){sp.innerHTML=`${I.parcel}<span>${esc(pt)}</span>`;sp.hidden=false}else{sp.innerHTML="";sp.hidden=true}}
+function applyLang(){const ar=LANG!=="en";document.documentElement.lang=LANG;document.documentElement.dir=ar?"rtl":"ltr";document.title=ar?"Black & White Alora | شنط وإكسسوارات ترندي":"Black & White Alora | Luxury Bags & Accessories";$("#langBtn").textContent=ar?"EN":"عربي";$("#heroT").textContent=(ar?sv("Hero_Title"):sv("Hero_Title_EN"))||T("heroH");$("#heroS").textContent=(ar?sv("Hero_Subtitle"):sv("Hero_Subtitle_EN"))||T("heroP");$("#brandP").textContent=(ar?sv("Footer_Text"):"")||T("brandP");const set=(id,k)=>$(id).textContent=T(k);set("#heroBtn","shopNow");set("#tBest","best");set("#tSwipe","swipe");set("#tCols","cols");set("#tInfo","info");set("#tContact","contact");set("#tCart","cart");set("#aboutLink","about");set("#lShip","pShip");set("#lPriv","pPriv");set("#lRet","pRet");$("#q").placeholder=T("search");$("#nav").innerHTML=`<a href="#best">${T("best")}</a><a href="#cols">${T("cols")}</a><a href="#shop">${T("navShop")}</a>`;const NY_END=Date.parse("2027-01-03T00:00:00+02:00"),isNY=Date.now()<NY_END;
+  const fo=$("#firstOrderBtn");if(fo)fo.textContent=T("firstGift");
+  const nyB=$("#nyGiftBubble"),nyT=$("#nyGiftTxt");if(nyB&&nyT){if(isNY){nyT.textContent=T("nyBubble");nyB.hidden=false}else{nyB.hidden=true}}
+  const a=sv("Announcement_Text")||(isNY?T("nyAnn"):""),e=$("#ann");if(a){e.textContent=a;e.hidden=false}else e.hidden=true;const sp=$("#shipPromo"),pt=promoText();if(pt){sp.innerHTML=`${I.parcel}<span>${esc(pt)}</span>`;sp.hidden=false}else{sp.innerHTML="";sp.hidden=true}}
 
 function renderFooter(){const soc=[[sv("Facebook_URL","Facebook"),I.fb,"Facebook"],[sv("Instagram_URL","Instagram"),I.ig,"Instagram"],[sv("TikTok_URL","TikTok"),I.tt,"TikTok"]].filter(x=>x[0]);const em=(sv("Store_Email","Email")||CFG.EMAIL||"").replace(/^mailto:/i,"");$("#soc").innerHTML=soc.map(([u,ic,lb])=>`<a href="${esc(href(u))}" target="_blank" rel="noopener" aria-label="${lb}">${ic}</a>`).join("")+`<a href="mailto:${esc(em)}" aria-label="Email">${I.mail}</a><a href="https://wa.me/${waNum()}" target="_blank" rel="noopener" aria-label="WhatsApp">${I.wa}</a>`;$("#copyLine").textContent=`© ${new Date().getFullYear()} ${CFG.STORE} — ${T("rights")}`;const f=$("#waFab");f.href="https://wa.me/"+waNum();f.hidden=false}
 
@@ -574,8 +602,8 @@ function renderAll(){try{window.anSchema&&anSchema()}catch(e){}applyHead();apply
 const saveCart=()=>ls.set("alora_cart",cart);
 const cartTotal=()=>cart.reduce((s,i)=>{const p=byId(i.id);return s+(p?eff(p)*i.q:0)},0);
 
-function handleAddToCartDirect(id){const p=byId(id);if(!p||p.stock==='out_of_stock')return;if(needSize(p)||needColor(p)){openProduct(id)}else{addToCart(id,"")}}
-function addToCart(id,size,color){const p=byId(id);if(!p||p.stock==='out_of_stock')return false;if(needSize(p)&&!size)return false;color=color||(colorsOf(p).length===1?colorsOf(p)[0]:"");if(needColor(p)&&!color)return false;const cNorm=normColor(color);const cIdx=colorsOf(p).findIndex(c=>normColor(c)===cNorm);const colorImg=(p.colorMap&&cNorm&&p.colorMap[cNorm])||(cIdx>-1&&p.imgs&&p.imgs[cIdx])||"";const it=cart.find(i=>i.id===id&&(i.size||"")===(size||"")&&(i.color||"")===(color||""));it?it.q++:cart.push({id,q:1,size:size||"",color:color||"",colorImg,sku:[id,size,color].filter(Boolean).join("-")});saveCart();track("AddToCart",p);renderCart();toast(T("toastAdd"));window.dpTrigger&&dpTrigger("add");return true}
+function handleAddToCartDirect(id){const p=byId(id);if(!p||p.stock==='out_of_stock')return;if(needSize(p)||needColor(p)){openProduct(id)}else{addToCart(id,"",(p.colors&&p.colors[0])||"")}}
+function addToCart(id,size,color){const p=byId(id);if(!p||p.stock==='out_of_stock')return false;if(needSize(p)&&!size)return false;color=color||((p.colors&&p.colors[0])||"");if(needColor(p)&&!color)return false;const cNorm=normColor(color);const cIdx=(p.colors||[]).findIndex(c=>normColor(c)===cNorm);const colorImg=(p.colorMap&&cNorm&&p.colorMap[cNorm])||(cIdx>-1&&p.imgs&&p.imgs[cIdx])||p.imgs[0]||"";const it=cart.find(i=>i.id===id&&(i.size||"")===(size||"")&&(i.color||"")===(color||""));it?it.q++:cart.push({id,q:1,size:size||"",color:color||"",colorImg,sku:[p.code||id,size,color].filter(Boolean).join("-")});saveCart();track("AddToCart",p);renderCart();toast(T("toastAdd"));window.dpTrigger&&dpTrigger("add");return true}
 
 function renderCart(){if(!P.length)return;cart=cart.filter(i=>byId(i.id));const n=cart.reduce((s,i)=>s+i.q,0),cc=$("#cc");cc.textContent=n;cc.hidden=!n;if(!cart.length){$("#cartBody").innerHTML=`<p class="empty" style="padding:50px 0">${T("emptyCart")}</p>`;$("#cartFoot").innerHTML="";return}const gov=ls.get("alora_gov",""),row=govRow(gov),th=row?num(row.free||row.Free_Above):0,t=cartTotal(),bar=th?`<div class="ship">${t<th?T("shipLeft",money(th-t)):T("shipOk")}<div class="track"><i style="width:${Math.min(100,t/th*100)}%"></i></div></div>`:"";$("#cartBody").innerHTML=bar+cart.map((i,idx)=>{const p=byId(i.id),mImg=i.colorImg||(p.colorMap&&i.color&&p.colorMap[normColor(i.color)])||p.imgs[0]||PH;return`<div class="ci">${img(mImg,160,'alt=""')}<div class="t"><b>${esc(p.name)}</b>${i.size?` <small>(${esc(i.size)})</small>`:""}${i.color?` <small>• ${esc(i.color)}</small>`:""}${isOut(p)?` <small style="color:#a6574a;font-weight:700">${T("soldOut")}</small>`:""}<div>${money(eff(p))}</div><div class="qty"><button data-q="${idx}:-1">−</button><span>${i.q}</span><button data-q="${idx}:1">+</button></div><button class="rm" data-rm="${idx}">${T("rm")}</button></div></div>`}).join("");const s=ls.get("alora_cust",{}),sc=shipFor(row,t),da=DISC?Math.round(t*DISC.percent/100):0,grand=(sc===null?t:t+sc)-da,aShip=activeShip(),govSel=aShip.length?`<select class="in" id="gov"><option value="">${T("govPick")}</option>${aShip.map(x=>{const gName=gOf(x);return`<option value="${esc(gName)}" ${gName===gov?"selected":""}>${esc(gName)}</option>`}).join("")}</select>`:"",daysVal=row?(row.days||row.Delivery_Days||3):3,shipLine=aShip.length?`<div class="ship">${row?`${sc===0?T("shipFree"):T("shipCost",money(sc))} · ${T("delivery",esc(daysVal))}`:T("govAsk")}</div>${row&&num(row.free||row.Free_Above)?`<div class="ship">${T("freeNote",num(row.free||row.Free_Above))}</div>`:""}`:"";
 
@@ -601,16 +629,24 @@ async function sendOrder() {
   const payMethodText = payVal === "instapay" ? "InstaPay" : payVal === "wallet" ? "Vodafone Cash" : payVal === "card" ? "Card" : "Cash on Delivery";
   const t = cartTotal(), row = govRow(gov), sc = shipFor(row, t), da = DISC ? Math.round(t * DISC.percent / 100) : 0, grand = (sc === null ? t : t + sc) - da;
   ls.set("alora_cust", { n, p, a });
+  const mappedItems = cart.filter(i => byId(i.id)).map(i => {
+    const x = byId(i.id);
+    return { id: x.id, code: x.code || "", name: x.name + (i.color ? " (" + i.color + ")" : ""), color: i.color || "-", size: i.size || "-", qty: i.q, price: eff(x), itemTotal: eff(x) * i.q };
+  });
+  const bostaCity = (row && (row.Bosta_City || row.bosta_city || row.City_EN || row.city_en)) ? String(row.Bosta_City || row.bosta_city || row.City_EN || row.city_en).trim() : gov;
+  const orderRef = "BWA-" + Date.now().toString(36).toUpperCase();
+  const itemsSummary = mappedItems.map(x => `${x.qty}x ${x.name}${x.size && x.size !== "-" ? " (" + x.size + ")" : ""} [${x.code || x.id}]`).join(" | ");
   const orderPayload = {
-    customerName: n, customerPhone: pd, customerGov: gov, customerAddress: a,
-    paymentMethod: payMethodText, paymentCode: payVal, orderDate: new Date().toISOString(),
+    orderRef,
+    customerName: n, customerPhone: pd, customerGov: gov, bostaCity, customerAddress: a,
+    paymentMethod: payMethodText, paymentCode: payVal,
+    codAmount: payVal === "cod" ? grand : 0,
+    orderDate: new Date().toISOString(),
     lang: LANG, itemsCount: cart.reduce((s, i) => s + i.q, 0), totalItems: t, subtotal: t,
     shippingCost: sc === null ? 0 : sc, grandTotal: grand,
     discountCode: DISC ? DISC.code : "", discountPercent: DISC ? DISC.percent : 0, discountAmount: da,
-    items: cart.filter(i => byId(i.id)).map(i => {
-      const x = byId(i.id);
-      return { id: x.id, code: x.code || "", name: x.name + (i.color ? " (" + i.color + ")" : ""), color: i.color || "-", size: i.size || "-", qty: i.q, price: eff(x), itemTotal: eff(x) * i.q };
-    })
+    itemsSummary,
+    items: mappedItems
   };
   const last = ls.get("alora_last_order", null);
   if (last && last.t && Date.now() - last.t < 48 * 3600 * 1000 && !confirm("لديكِ طلب قيد التنفيذ بالفعل، هل تودين تأكيد طلب جديد؟")) return;
@@ -646,10 +682,21 @@ function closeAll(){const had=$("#modal").classList.contains("on");closeUI();if(
 function openCart(){closeAll();$("#cart").classList.add("on");lock(true);if(cart.length&&window.dpTrigger)dpTrigger("cart");if(cart.length)track("Checkout",{value:cartTotal(),n:cart.reduce((s,i)=>s+i.q,0),ids:cart.map(i=>i.id)})}
 
 function openProduct(id,opt){
-  opt=opt||{};const p=byId(id);if(!p)return;const wasOpen=$("#modal").classList.contains("on");curId=id;curSize="";curColor=(colorsOf(p).length===1)?colorsOf(p)[0]:"";track("ViewContent",p);
+  opt=opt||{};const p=byId(id);if(!p)return;const wasOpen=$("#modal").classList.contains("on");curId=id;curSize="";
+  const linked=hasLinkedVariants(p);
+  curColor=linked?(p.colors[0]||""):((p.colors&&p.colors.length===1)?p.colors[0]:"");
+  track("ViewContent",p);
   const ims=(p.imgs&&p.imgs.length)?p.imgs:[PH];
   const w=wish.includes(id),out=isOut(p);lbList=ims;
-  const sizeInfo=p.sizes.length&&!needSize(p)?`<div class="sku">${LANG==="en"?"Size":"المقاس"}: ${esc(p.sizes.join(" / "))}</div>`:"";const sizes=needSize(p)?`<div><div class="szt">${T("size")}</div><div class="sizes" id="sizes" role="radiogroup">${p.sizes.map(s=>`<button class="chip" role="radio" aria-checked="false" data-size="${esc(s)}">${esc(s)}</button>`).join("")}</div><div class="szerr" id="szErr" role="alert"></div></div>`:""; const cl=colorsOf(p);const colorsH=cl.length>1?`<div><div class="szt">${LANG==="en"?"Color":"اللون"}</div><div class="sw" id="colors" role="radiogroup">${cl.map(c=>`<button type="button" role="radio" aria-checked="false" data-color="${esc(c)}"><i style="background:${swatch(c)||"#d9d4c9"}"></i>${esc(c)}</button>`).join("")}</div><div class="szerr" id="clErr" role="alert"></div></div>`:(cl.length===1?`<div class="sku">${LANG==="en"?"Color":"اللون"}: ${esc(cl[0])}</div>`:"");
+  const sizeInfo=p.sizes.length&&!needSize(p)?`<div class="sku">${LANG==="en"?"Size":"المقاس"}: ${esc(p.sizes.join(" / "))}</div>`:"";
+  const sizes=needSize(p)?`<div><div class="szt">${T("size")}</div><div class="sizes" id="sizes" role="radiogroup">${p.sizes.map(s=>`<button class="chip" role="radio" aria-checked="false" data-size="${esc(s)}">${esc(s)}</button>`).join("")}</div><div class="szerr" id="szErr" role="alert"></div></div>`:"";
+  let colorsH="";
+  if(linked){
+    colorsH=`<div><div class="szt">${LANG==="en"?"Color":"اللون"}</div><div class="sw" id="colors" role="radiogroup">${p.variants.map(v=>{const on=v.id===p.id;return`<button type="button" role="radio" aria-checked="${on}" class="${on?"on":""}" data-vid="${esc(v.id)}" data-color="${esc(v.color)}"><i style="background:${swatch(v.color)||"#d9d4c9"}"></i>${esc(v.color)}</button>`}).join("")}</div><div class="szerr" id="clErr" role="alert"></div></div>`;
+  }else{
+    const cl=p.colors||[];
+    colorsH=cl.length>1?`<div><div class="szt">${LANG==="en"?"Color":"اللون"}</div><div class="sw" id="colors" role="radiogroup">${cl.map(c=>`<button type="button" role="radio" aria-checked="false" data-color="${esc(c)}"><i style="background:${swatch(c)||"#d9d4c9"}"></i>${esc(c)}</button>`).join("")}</div><div class="szerr" id="clErr" role="alert"></div></div>`:(cl.length===1?`<div class="sku">${LANG==="en"?"Color":"اللون"}: ${esc(cl[0])}</div>`:"");
+  }
   $("#mIn").innerHTML=`<div class="pm"><div><div class="gal" id="gal">${ims.map((u,i)=>img(u,900,`alt="${esc(altOf(p))}" data-lb="${i}"`)).join("")}</div>
   ${ims.length>1?`<div class="th" id="th">${ims.map((u,i)=>`<button class="${i?"":"on"}" data-th="${i}" aria-label="${i+1}">${img(u,120,'alt=""')}</button>`).join("")}</div>`:""}</div>
   <div class="pi"><span style="font-size:12px;color:var(--mut)">${esc(p.cat)}</span><h2>${esc(p.name)}</h2>${starsHTML(p)}${p.code?`<div class="sku">${LANG==="en"?"Code":"كود المنتج"}: ${esc(p.code)}</div>`:""}${priceHTML(p)}${out?`<div class="soldbar">${T("soldOut")}</div>`:""}<p>${esc(p.desc)}</p>${sizeInfo}${sizes}${colorsH}
@@ -724,8 +771,8 @@ async function submitTrack(){
     const st=String((data&&data.status)||"").toLowerCase();
     if(res.status===404||st==="not_found"){r.className="tmsg er";r.textContent="عذراً، لم نتمكن من العثور على طلب مسجل بهذا الرقم."}
     else if(res.ok&&!["error","failed","fail"].includes(st)){r.className="tmsg ok";r.textContent="جاري التحقق، ستصلك حالة طلبك في رسالة عبر الواتساب خلال ثوانٍ ✨"}
-    else{r.className="tmsg er";r.textContent="حدث خطأ، حاولي مرة أخرى بعد قليل."}
-  }catch(err){r.className="tmsg er";r.textContent="حدث خطأ في الاتصال، حاولي مرة أخرى."}
+    else{console.error("Track failed",res.status,data);r.className="tmsg er";r.textContent="حدث خطأ، حاولي مرة أخرى بعد قليل."}
+  }catch(err){console.error("Track error",err);r.className="tmsg er";r.textContent="حدث خطأ في الاتصال، حاولي مرة أخرى."}
   finally{clearTimeout(to);b.disabled=false}
 }
 document.addEventListener("click",e=>{
@@ -748,7 +795,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeTrack();if(e.ke
 <div class="tm" id="dpM" role="dialog" aria-modal="true"><div class="tbox">
   <button type="button" class="s" data-dclose aria-label="إغلاق" style="align-self:flex-end;font-size:20px;line-height:1">×</button>
   <div style="font-size:38px;line-height:1">🎁</div><h3>خصم 10% على طلبك الأول</h3>
-  <p>اكتبي رقم الواتساب وهنبعتلك كود الخصم، .</p>
+  <p>اكتبي رقم الواتساب وهنبعتلك كود الخصم فوراً.</p>
   <input id="dpP" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX" autocomplete="tel">
   <div class="tmsg" id="dpR" role="status"></div>
   <button type="button" class="p" id="dpGo">أرسلي لي الكود</button>
@@ -803,30 +850,35 @@ if (DISC) fetch(AN_BASE + "/discount-check?code=" + encodeURIComponent(DISC.code
 const dpEl = () => document.getElementById("dpM");
 function openFirstOrderModal() {
   if (document.querySelector(".tm.on")) return;
-  const r = document.getElementById("dpR"), b = document.getElementById("dpGo"), inp = document.getElementById("dpP");
+  const en = LANG === "en", m = dpEl();
+  const h = m.querySelector("h3"), p = m.querySelector("p"), r = document.getElementById("dpR"), b = document.getElementById("dpGo"), cl = m.querySelector("button.s[data-dclose]"), inp = document.getElementById("dpP");
+  if (h) h.textContent = en ? "10% Off Your First Order" : "خصم 10% على طلبك الأول";
+  if (p) p.textContent = en ? "Enter your WhatsApp number and we'll send your discount code right away." : "اكتبي رقم الواتساب وهنبعتلك كود الخصم فوراً.";
+  if (b) { b.textContent = en ? "Send My Code" : "أرسلي لي الكود"; b.disabled = false; }
+  if (cl) cl.textContent = en ? "Later" : "لاحقاً";
   if (r) { r.textContent = ""; r.className = "tmsg"; }
-  if (b) b.disabled = false;
   if (inp && !inp.value) inp.value = AN_PHONE || ((ls.get("alora_cust", {}) || {}).p) || "";
-  dpEl().classList.add("on");
+  m.classList.add("on");
   setTimeout(() => inp && inp.focus(), 50);
 }
 window.dpTrigger = () => {};
 document.addEventListener("click", e => {
-  if (e.target.closest("#firstOrderBtn")) { e.preventDefault(); openFirstOrderModal(); }
+  if (e.target.closest("#firstOrderBtn, #nyGiftBubble")) { e.preventDefault(); openFirstOrderModal(); }
 });
 document.addEventListener("click", async e => {
   if (e.target.closest("[data-dclose]") || e.target === dpEl()) { dpEl().classList.remove("on"); return; }
   if (!e.target.closest("#dpGo")) return;
   const r = document.getElementById("dpR"), b = document.getElementById("dpGo");
   const pd = document.getElementById("dpP").value.replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g, "").replace(/^20/, "0");
-  if (!/^01[0125]\d{8}$/.test(pd)) { r.className = "tmsg er"; r.textContent = "اكتبي رقم موبايل صحيح من 11 رقم."; return; }
-  b.disabled = true; r.className = "tmsg"; r.textContent = "جاري الإرسال...";
+  const en = LANG === "en";
+  if (!/^01[0125]\d{8}$/.test(pd)) { r.className = "tmsg er"; r.textContent = en ? "Please enter a valid 11-digit mobile number." : "اكتبي رقم موبايل صحيح من 11 رقم."; return; }
+  b.disabled = true; r.className = "tmsg"; r.textContent = en ? "Sending..." : "جاري الإرسال...";
   try {
     const j = await (await fetch(AN_BASE + "/discount-request", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "payload=" + encodeURIComponent(JSON.stringify({ phone: pd, session_id: anSid })) })).json();
-    if (j.status === "sent") { r.className = "tmsg ok"; r.textContent = " 🤍 تم إرسال كود الخصم على الواتساب."; AN_PHONE = pd; ls.set("alora_phone", pd); const c = ls.get("alora_cust", {}); if (!c.p) { c.p = pd; ls.set("alora_cust", c); } }
-    else if (j.status === "already_used") { r.className = "tmsg er"; r.textContent = "استخدمتِ خصم الطلب الأول قبل كده 🤍"; }
-    else { r.className = "tmsg er"; r.textContent = "اكتبي رقم موبايل صحيح."; }
-  } catch (err) { r.className = "tmsg er"; r.textContent = "حدث خطأ، حاولي مرة أخرى بعد قليل."; }
+    if (j.status === "sent") { r.className = "tmsg ok"; r.textContent = en ? "Your discount code has been sent on WhatsApp 🤍" : "تم إرسال كود الخصم على الواتساب 🤍"; AN_PHONE = pd; ls.set("alora_phone", pd); const c = ls.get("alora_cust", {}); if (!c.p) { c.p = pd; ls.set("alora_cust", c); } }
+    else if (j.status === "already_used") { r.className = "tmsg er"; r.textContent = en ? "You have already used your first-order discount 🤍" : "استخدمتِ خصم الطلب الأول قبل كده 🤍"; }
+    else { r.className = "tmsg er"; r.textContent = en ? "Please enter a valid mobile number." : "اكتبي رقم موبايل صحيح."; }
+  } catch (err) { r.className = "tmsg er"; r.textContent = en ? "Something went wrong, please try again shortly." : "حدث خطأ، حاولي مرة أخرى بعد قليل."; }
   b.disabled = false;
 });
 </script>
